@@ -1,0 +1,158 @@
+config:
+  target: 'http://localhost:3000'
+  phases:
+    - duration: 60   # Duración de la prueba en segundos
+      arrivalRate: 500 # Número de usuarios simulados por segundo
+  defaults:
+    headers:
+      Authorization: 'Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJPbmxpbmUgSldUIEJ1aWxkZXIiLCJpYXQiOjE3MjUwOTQ3ODQsImV4cCI6MTc1NjYzMDc4NCwiYXVkIjoid3d3LmV4YW1wbGUuY29tIiwic3ViIjoianJvY2tldEBleGFtcGxlLmNvbSIsIkdpdmVuTmFtZSI6IkpvaG5ueSIsIlN1cm5hbWUiOiJSb2NrZXQiLCJFbWFpbCI6Impyb2NrZXRAZXhhbXBsZS5jb20iLCJSb2xlIjpbIk1hbmFnZXIiLCJQcm9qZWN0IEFkbWluaXN0cmF0b3IiXX0.V6oZC9AP6iGlstmfDl5LnQG4bRuyc3eca5ERmZ64AnE'  # Usa el token generado automáticamente
+
+scenarios:
+  - name: "Registro de Usuario"
+    flow:
+      - function: "generateUniqueUserData"
+      - post:
+          url: "/register"
+          json:
+            nombre: "{{vars.nombre}}"
+            correo: "{{vars.correo}}"
+            contrasena: "password123"
+      - post:
+          url: "/login"
+          json:
+            correo: "{{vars.correo}}"
+            contrasena: "password123"
+          capture:
+            json: "$.token"
+            as: "token"
+      - get:
+          url: "/getUserName"
+      - get:
+          url: "/getUserPref"
+      - put:
+          url: "/updateUserPref"
+          json:
+            user_pref: 1
+
+  - name: "Operaciones de Ubicación"
+    flow:
+      - function: "generateUniqueName"
+        args:
+          varName: "ubiName"
+      - post:
+          url: "/createUbi"
+          json:
+            nombre: "{{vars.ubiName}}"
+            coords: { lat: 40.7128, lon: -74.0060 }
+            direccion: "New York, NY"
+      - get:
+          url: "/ubicaciones"
+      - put:
+          url: "/editUbi/{{lastResponse.body.id}}"  # Utiliza el ID de la última ubicación creada
+          json:
+            nombre: "Casa Editada"
+            coords: { lat: 34.0522, lon: -118.2433 }
+            direccion: "Los Angeles, LA"
+      - delete:
+          url: "/deleteUbi/{{lastResponse.body.id}}"  # Elimina la ubicación creada
+
+  - name: "Operaciones de Lista"
+    flow:
+      - function: "generateUniqueName"
+        args:
+          varName: "listName"
+      - post:
+          url: "/createList"
+          json:
+            nombreLista: "{{vars.listName}}"
+            totalLista: 10
+            productos:
+              - name: "Salsa Ligeresa  envase 500 ml."
+                units: 2
+              - name: "Salsa Kimchi Tiger Khan 200 ml."
+                units: 5
+      - get:
+          url: "/listas"
+      - put:
+          url: "/editList/{{lastResponse.body.id}}"  # Utiliza el ID de la última lista creada
+          json:
+            nombre: "{{vars.listName}} Editada"
+            productos:
+              - id: 1
+                nombre: "Salsa Ligeresa  envase 500 ml."
+                unidades: 5
+              - id: 4
+                nombre: "Salsa Kimchi Tiger Khan 200 ml."
+                unidades: 3
+      - get:
+          url: "/listas/{{lastResponse.body.id}}/productos"  # Obtener productos de la lista creada
+      - delete:
+          url: "/deleteList/{{lastResponse.body.id}}"  # Elimina la lista creada
+
+  - name: "Operaciones de Producto en Lista"
+    flow:
+      - post:
+          url: "/createList"
+          json:
+            nombreLista: "{{randomString 8}}"
+            totalLista: 10
+            productos:
+              - name: "Producto A"
+                units: 2
+      - get:
+          url: "/listas/{{lastResponse.body.id}}/productos"  # Obtener productos de la lista creada
+      - delete:
+          url: "/deleteProduct/{{lastResponse.body.id}}/{{lastResponse.body.productos[0].id}}"  # Eliminar el producto recién creado
+
+  - name: "Buscar Productos y Calcular Ruta"
+    flow:
+      - get:
+          url: "/autocomplete/products"
+          qs:
+            term: "Aceite de oliva"
+      - post:
+          url: "/calculeRute"
+          json:
+            origen: { lat: 40.7128, lon: -74.0060 }  # Coordenadas de origen (ejemplo)
+            destino: { lat: 34.0522, lon: -118.2433 }  # Coordenadas de destino (ejemplo)
+            modo: "coche"  # Modo de transporte (ejemplo: coche, a pie)
+
+functions:
+  - function: "generateUniqueUserData"
+    handler: |
+      // Generar un nombre y un correo únicos usando la fecha y un identificador aleatorio
+      const timestamp = Date.now();
+      const uniqueID = Math.floor(Math.random() * 100000);
+      const nombre = User_${timestamp}_${uniqueID};
+      const correo = ${nombre}@example.com;
+      
+      // Guardar en las variables de la sesión
+      vars.nombre = nombre;
+      vars.correo = correo;
+
+      console.log('Datos del usuario:', nombre, correo);
+
+  - function: "loginAndGetToken"
+    handler: |
+      const jwt = require('jsonwebtoken');
+      const url = require('url');
+      const querystring = require('querystring');
+      
+      // Realizar el login para obtener el token
+      async function loginAndGetToken() {
+        const response = await http.post('/login', {
+          json: {
+            correo: vars.correo,
+            contrasena: "password123"
+          }
+        });
+        if (response.status === 200) {
+          const token = response.body.token;
+          console.log('Token recibido:', token);
+          vars.token = token;  // Guardar el token en una variable para usar en los headers
+        }else {
+          console.error('Error al obtener el token:', response.status);
+        }
+      }
+      
+      return loginAndGetToken();

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="css/style_login.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://esm.run/@material/web/all.js" type="module"></script>
+  <script src="js/login.js"></script>
+  <title>Rental Market</title>
+</head>
+
+<body>
+  <form id="loginForm">
+    <div class="SignUp">
+      <div class="Bg"></div>
+      <div class="DonTHaveAnAccount">
+        <div class="YaTienesUnaCuenta">¿Aún no tienes cuenta?</div>
+        <div class="Button">
+          <div class="StateLayer">
+            <div class="LabelText">
+              <a id="entrarButton" href="/register">Regístrate</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="Content">
+        <div class="Title">
+          <div class="Bienvenido">¡Bienvenido!</div>
+          <div class="IntroduceTuNombreYTuCorreoParaCrearLaCuenta">Introduce tu nombre y tu correo para entrar a la cuenta.</div>
+        </div>
+        <div class="Actions">
+          <div class="Fields">
+            <div class="TextField emailField">
+              <div class="StateLayer">
+                <div class="Content">
+                  <div class="LabelText">Email</div>
+                  <div class="PlaceholderText">
+                    <input id="loginCorreo" class="Content" type="text" placeholder="tuemail@gmail.com" required>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="TextField passwordField">
+              <div class="StateLayer">
+                <div class="Content">
+                  <div class="LabelText">Contraseña</div>
+                  <div class="PlaceholderText">
+                    <input id="loginContrasena" class="Content" type="password" placeholder="Escribe tu contraseña">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="contrasenaValidation">
+              <div>
+                <input id="check" type="checkbox" class="check">
+                <label for="check"><a>Recuérdame</a></label>
+              </div>
+              <p class="message"><a href="#">He olvidado mi contraseña</a></p>
+            </div>
+            <div class="button-container">
+              <md-filled-button type="submit" class="primary-button">Entrar</md-filled-button>
+              <md-filled-button class="secondary-button">Entrar con Google</md-filled-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  <footer>
+    <p>Copyright 2024</p>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <script src="https://esm.run/@material/web/all.js" type="module"></script>
+
+    <title>Rental Market</title>
+    <style>
+        :root {
+            --md-filled-button-container-shape: 16px;
+            --md-filled-button-label-text-font: Poppins;
+            --md-sys-color-primary: #01A447;
+            --md-sys-color-secundary: #02A046;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-outlined-button-container-shape: 12px;
+            --md-outlined-button-label-text-font: Poppins;
+            --md-filled-tonal-button-container-color: #b1ddc4;
+            --md-filled-tonal-button-label-text-font: Poppins;
+            --md-ref-typeface-plain: Poppins;
+        }
+
+        md-filled-button.light-mode,
+        md-outlined-button.light-mode {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            margin: 5px;
+
+            margin-top: auto;
+            align-self: flex-end;
+            --_outline-color: var(--md-sys-color-primary);
+        }
+
+        md-filled-button.dark-mode,
+        md-outlined-button.dark-mode {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            margin: 5px;
+
+            margin-top: auto;
+            align-self: flex-end;
+            --_outline-color: var(--md-sys-color-secundary);
+        }
+
+        md-outlined-text-field {
+            border: 1px;
+            border-radius: 12px;
+        }
+    </style>
+
+</head>
+
+<body class="light-mode">
+    <!-- Cabecera -->
+    <div class="header light-mode" id="header">
+        <div class="logo">
+            <img src="/img/logo.png" width="60" height="60" alt="Logo de Rental Market que representa un carro de la compra y una carretera">
+        </div>
+        <div>
+            <h2>Rental Market</h2>
+        </div>
+        <!--<div class="toggle-container">
+            <button id="toggleButton">Switch to Dark Mode</button>
+        </div>-->
+        <div class="user-info">
+            <span id="user-name"></span>
+            <img src="/img/user_avatar.png" alt="Avatar de usuario que representa a un chico con gafas de skí verdes y una camiseta naranja">
+            <span class="material-symbols-outlined" id="chevron-down">keyboard_arrow_down</span>
+        </div>
+    </div>
+
+    <!-- POPUP PROFILE -->
+    <div class="popup" id="configuration-popup" style="display: none; top: 340.122px; left: 380.903px;">
+        <div class="popup-content">
+            <div class="boton-modal">
+                <label class="popup-trigger" id="trigger-preferencia" data-popup="pref">Preferencias<span
+                        class="material-symbols-outlined">star</span></label>
+                <label class="popup-trigger" id="trigger-profile" data-popup="profile">Perfil<span
+                        class="material-symbols-outlined">person</span></label>
+                <label class="popup-trigger" id="trigger-politica" data-popup="politica">Política<span
+                        class="material-symbols-outlined">policy</span></label>
+            </div>
+        </div>
+    </div>
+
+    <!-- UBICACIONES -->
+    <div class="mylocations">
+
+        <!-- CABECERA -->
+        <div class="top-bar">
+            <h1>Mis ubicaciones</h1>
+            <div class="location-info popup-trigger" id="trigger-location">
+                <span class="material-symbols-outlined">add</span>
+                <span>Añadir ubicación</span>
+            </div>
+        </div>
+
+        <!-- MODAL AÑADIR UBICACION-->
+        <div class="modal" id="modal-location">
+            <div class="modal-content light-mode">
+                <h2 style="font-weight: bold;">Añadir ubicación</h2>
+                <form id="location-form">
+                    <div class="form-group">
+                        <label for="name-location">Nombre *</label>
+                        <input class="light-mode" type="text" id="name-location" name="nombreUbicacion" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="calle-location">Calle *</label>
+                        <input class="light-mode" type="text" id="calle-location" name="calleUbicacion" required>
+                    </div>
+                    <div class="form-group-3">
+                        <div class="form-group">
+                            <label for="num-location">Número *</label>
+                            <input class="light-mode" type="text" id="num-location" name="numUbicacion" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="portal-location">Portal</label>
+                            <input class="light-mode" type="text" id="portal-location" name="portalUbicacion">
+                        </div>
+                        <div class="form-group">
+                            <label for="piso-location">Piso</label>
+                            <input class="light-mode" type="text" id="piso-location" name="pisoUbicacion">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="poblacion-location">Población *</label>
+                        <input class="light-mode" type="text" id="poblacion-location" name="poblacionUbicacion" required>
+                    </div>
+                    <div class="form-buttons">
+                        <md-outlined-button type="button" class="btn-cancel light-mode"
+                            data-target="modal-location">Cancelar</md-outlined-button>
+                        <md-filled-button type="submit" class="btn-accept light-mode" id="submit-location"
+                            data-target="modal-location">Añadir</md-filled-button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- LISTA DE UBICACIONES-->
+        <div class="locations">
+
+            <!-- UBICACIÓN 1-->
+            <div class="location-box light-mode">
+                <div class="location-header">
+                    <h3 class="loc-name">Nombre Ubicación 1</h3>
+                    <span class="material-symbols-outlined more-horiz"> more_horiz </span>
+                    <p class="loc-id" data-id="${locationId}"></p>
+                </div>
+                <p class="address">Dirección Ubicación 1</p>
+            </div>
+
+            <!-- POPUP OPCIONES -->
+            <div class="popup" id="opt-loc">
+                <div class="popup-content">
+                    <div class="boton-modal">
+                        <label class="popup-trigger" id="trigger-location-edit" data-popup="edit">Editar<span
+                                class="material-symbols-outlined edit">edit</span></label>
+                        <label class="popup-trigger" id="trigger-location-delete" data-popup="delete">Borrar<span
+                                class="material-symbols-outlined delete">delete</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OPCIÓN EDIT UBI -->
+            <!-- 
+            <div class="modal" id="modal-location-edit">
+                <div class="modal-content">
+                    <span class="material-symbols-outlined">edit</span>
+                    <h3>Editar Ubicación</h3>
+                    <form id="location-form">
+                        <div class="form-group">
+                            <label for="edit-name-location">Nombre: </label>
+                            <input type="text" id="edit-name-location" name="nombreUbicacion"></input>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-calle-location">Calle:</label>
+                            <input type="text" id="edit-calle-location" name="calleUbicacion">
+                        </div>
+                        <div class="form-group-3">
+                            <div class="form-group">
+                                <label for="edit-num-location">Número:</label>
+                                <input type="text" id="edit-num-location" name="numUbicacion">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-portal-location">Portal:</label>
+                                <input type="text" id="edit-portal-location" name="portalUbicacion">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-piso-location">Piso:</label>
+                                <input type="text" id="edit-piso-location" name="pisoUbicacion">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-poblacion-location">Población:</label>
+                            <input type="text" id="edit-poblacion-location" name="poblacionUbicacion">
+                        </div>
+                        <p id="loc-id-edit" style="display: none;"></p>
+                        <div class="form-buttons">
+                            <md-outlined-button type="button" class="btn-cancel"
+                                data-target="modal-location-edit">Cancelar</md-outlined-button>
+                            <md-filled-button type="submit" class="btn-accept" id="edit-location"
+                                data-target="modal-location-edit">Aceptar</md-filled-button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        -->
+
+            <!-- OPCIÓN EDIT UBI -->
+            <div class="modal" id="modal-location-edit">
+                <div class="modal-content light-mode">
+                    <span class="material-symbols-outlined">edit</span>
+                    <h3>Editar Ubicación</h3>
+                    <div class="form-group">
+                        <label for="edit-name-location">Nombre: </label>
+                        <input class="light-mode" type="text" id="edit-name-location" name="nombreUbicacion">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-address">Dirección:</label>
+                        <input class="light-mode" type="text" id="edit-address" name="direccionUbicacion">
+                    </div>
+                    <p id="loc-id-edit" style="display: none;"></p>
+                    <div class="form-buttons">
+                        <md-outlined-button type="button" class="btn-cancel light-mode"
+                            data-target="modal-location-edit">Cancelar</md-outlined-button>
+                        <md-filled-button type="submit" class="btn-accept light-mode" id="edit-location"
+                            data-target="modal-location-edit">Aceptar</md-filled-button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OPCIÓN DELETE UBI -->
+            <div class="modal" id="modal-location-delete">
+                <div class="modal-content light-mode">
+                    <span class="material-symbols-outlined">delete</span>
+                    <h3>Borrar Ubicación</h3>
+                    <p>¿Estás seguro(a) de que deseas borrar la ubicación?</p>
+                    <p id="loc-id-delete" style="display: none;"></p>
+                    <div class="form-buttons">
+                        <md-outlined-button type="button" class="btn-cancel light-mode"
+                            data-target="modal-location-delete">Cancelar</md-outlined-button>
+                        <md-filled-button type="submit" class="btn-accept light-mode" id="delete-location"
+                            data-target="modal-location-delete">Borrar</md-filled-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LISTAS -->
+    <div class="mylists">
+
+        <!-- CABECERA -->
+        <div class="top-bar">
+            <h1>Mis listas</h1>
+            <div class="list-info popup-trigger" id="trigger-list">
+                <span class="material-symbols-outlined">add</span>
+                <span>Añadir lista</span>
+            </div>
+        </div>
+
+        <!-- MODAL CREAR LISTA-->
+        <div class="modal" id="modal-list">
+            <div class="modal-content light-mode">
+                <h2 style="font-weight: bold;">Añadir lista</h2>
+                <!-- <md-filled-tonal-button id="add-product-btn" class="btn-add">+ Añadir producto</md-filled-tonal-button> -->
+                <form id="product-list-form">
+                    <div class="list-header-left">
+                        <h3>
+                            <input class="light-mode" type="text" id="nombreList" name="nombreList" placeholder="Nombre para tu lista" required>
+                        </h3>
+                        <div class="articulos">
+                            <h3><span id="totalList" class="item-count light-mode"></span></h3>
+                            <h3 class="texto">artículos</h3>
+                        </div>
+                    </div>
+                    <table id="product-table">
+                        <thead>
+                            <tr>
+                                <th class="nombre">Nombre</th>
+                                <th class="unidades">Unidades</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!--
+                            <tr class="product-row">
+                                <td class="nombre">
+                                    <input type="text" class="autocomplete" name="name" list="product-suggestions">
+                                    <datalist id="product-suggestions"></datalist>
+                                </td>
+                                <td class="unidades">
+                                    <input type="number" name="units">
+                                </td>
+                            </tr>-->
+                        </tbody>
+                    </table>
+                    <div class="list-info btn-add" id="add-product-btn">
+                        <span class="material-symbols-outlined">add</span>
+                        <span>Añadir producto</span>
+                    </div>
+                    <div class="form-buttons">
+                        <md-outlined-button type="button" class="btn-cancel light-mode"
+                            data-target="modal-list">Cancelar</md-outlined-button>
+                        <md-filled-button type="submit" class="btn-accept light-mode" id="submit-list"
+                            data-target="modal-list">Aceptar</md-filled-button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- LISTA DE LISTAS -->
+        <div class="lists">
+            <!-- LISTA 1 -->
+            <div class="list-box light-mode">
+                <div class="list-header">
+                    <div class="list-header-left">
+                        <h2 class="list-name">Lista 1</h2>
+                        <span class="item-count light-mode">4 artículos</span>
+                        <p class="list-id" data-id="${listId}"></p>
+                    </div>
+                    <div class="list-header-right">
+                        <span class="material-symbols-outlined more-horiz"> more_horiz </span>
+                        <span class="material-symbols-outlined chevron hidden popup-trigger">chevron_right</span>
+                    </div>
+                </div>
+                <table class="list-table">
+                    <thead>
+                        <tr>
+                            <th style="display: none;">ID</th>
+                            <th>Nombre</th>
+                            <th>Formato</th>
+                            <th>Unidades</th>
+                            <th>Peso / Volumen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="display: none;">Dato 1</td>
+                            <td>Dato 2</td>
+                            <td>Dato 3</td>
+                            <td>Dato 4</td>
+                            <td>Dato 5</td>
+                            <td><span class="material-symbols-outlined">close</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <md-filled-button class="light-mode" type="submit">
+                    Calcular ruta
+                </md-filled-button>
+            </div>
+
+            <!-- POPUP OPCIONES -->
+            <div class="popup" id="opt-list">
+                <div class="popup-content">
+                    <div class="boton-modal">
+                        <!--<label class="popup-trigger" id="trigger-list-share" data-popup="share">Compartir<span
+                                class="material-symbols-outlined edit">share</span></label>-->
+                        <label class="popup-trigger" id="trigger-list-edit" data-popup="edit">Editar<span
+                                class="material-symbols-outlined edit">edit</span></label>
+                        <label class="popup-trigger" id="trigger-list-delete" data-popup="delete">Eliminar<span
+                                class="material-symbols-outlined edit">delete</span></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OPCIÓN EDIT LISTA -->
+        <div class="modal" id="modal-list-edit">
+            <div class="modal-content light-mode">
+                <span class="material-symbols-outlined">edit</span>
+                <h3>Editar Lista</h3>
+                <label for="edit-name-list">Nombre:</label>
+                <input class="light-mode" type="text" id="edit-name-list" name="edit-name-list">
+                <label for="edit-id-list" style="display: none;">ID:</label>
+                <input class="light-mode" type="text" id="edit-id-list" style="display: none;" name="edit-id-list">
+                <table class="list-table" id="edit-product-table">
+                    <thead>
+                        <tr>
+                            <th style="display: none;">ID</th>
+                            <th class="nombre">Nombre</th>
+                            <th style="display: none;">Marca</th>
+                            <th style="display: none;">Detalles</th>
+                            <th class="unidades">Unidades</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Las filas de productos se insertarán aquí  -->
+                    </tbody>
+                </table>
+                <p id="list-id-edit" style="display: none;"></p>
+                <div class="list-info btn-add" id="edit-add-product-btn">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Añadir producto</span>
+                </div>
+                <div class="form-buttons">
+                    <md-outlined-button type="button" class="btn-cancel light-mode"
+                        data-target="modal-list-edit">Cancelar</md-outlined-button>
+                    <md-filled-button type="submit" class="btn-accept light-mode" id="edit-list"
+                        data-target="modal-list-edit">Aceptar</md-filled-button>
+                </div>
+            </div>
+            <label for="btn-edit" class="cerrar-modal"></label>
+        </div>
+
+        <!-- OPCIÓN DELETE LISTA -->
+        <div class="modal" id="modal-list-delete">
+            <div class="modal-content light-mode">
+                <span class="material-symbols-outlined">delete</span>
+                <h3>Borrar Lista</h3>
+                <p>¿Estás seguro(a) de que deseas borrar la lista?</p>
+                <p id="list-id-delete" style="display: none;"></p>
+                <div class="form-buttons">
+                    <md-outlined-button type="button" class="btn-cancel light-mode"
+                        data-target="modal-list-delete">Cancelar</md-outlined-button>
+                    <md-filled-button type="submit" class="btn-accept light-mode" id="delete-list"
+                        data-target="modal-list-delete">Aceptar</md-filled-button>
+                </div>
+            </div>
+            <label for="btn-delete" class="cerrar-modal"></label>
+        </div>
+
+        <!-- MODAL LOADING RUTA -->
+        <div class="modal" id="modal-rute">
+            <div class="modal-content light-mode" id="modal-content-rute">
+                <h1>Calculando ruta...</h1>
+                <h4 style="font-weight: normal; letter-spacing: 0px;">Por favor, espera mientras buscamos la ruta</h4>
+                <img style="margin-bottom: 10px;" src="/img/loading.png" alt="Un chico con gafas y una mochila parado en mitad de un mercado urbano mirando la ruta al siguiente supermercado en su móvil">
+                <div class="form-buttons" id="form-buttons-rute">
+                    <button type="button" class="btn-cancel" id="btn-cancel-rute">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL PREFERENCIA -->
+        <div class="modal" id="modal-preferencia">
+            <div class="modal-content light-mode" id="modal-content-preferencia">
+                <h1>Preferencias</h1>
+                <div class="column" role="radiogroup" aria-label="Preferencias" id="radiogroup-preferencia">
+                    <div class="radio-label">
+                        <md-radio aria-label="Precio" id="precio-radio" name="with-labels" touch-target="wrapper"
+                            ?disabled=${disabled}>
+                        </md-radio>
+                        <label for="precio-radio">Precio</label>
+                        <span class="sub-label">Busca los mejores precios</span>
+                    </div>
+                    <div class="radio-label">
+                        <md-radio aria-label="Distancia" id="distancia-radio" name="with-labels" touch-target="wrapper"
+                            ?disabled=${disabled}>
+                        </md-radio>
+                        <label for="distancia-radio">Distancia</label>
+                        <span class="sub-label">Busca la ruta más corta</span>
+                    </div>
+                    <div class="radio-label">
+                        <md-radio aria-label="Ambos" id="ambos-radio" name="with-labels" touch-target="wrapper"
+                            ?disabled=${disabled}>
+                        </md-radio>
+                        <label for="ambos-radio">Ambos</label>
+                        <span class="sub-label">Busca un resultado equilibrado</span>
+                    </div>
+                </div>
+                <div class="form-buttons">
+                    <md-outlined-button type="button" class="btn-cancel light-mode"
+                        data-target="modal-preferencia">Cancelar</md-outlined-button>
+                    <md-filled-button type="submit" class="light-mode" id="user-pref" data-target="modal-pref">Guardar</md-filled-button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL COOKIES -->
+        <div class="modal" id="modal-cookies">
+            <div class="modal-content light-mode" id="modal-content-cookies">
+                <h1>Uso de Cookies</h1>
+                <p>Este sitio web utiliza cookies para mejorar tu experiencia de navegación, personalizar contenido y
+                    anuncios, ofrecer funciones de redes sociales y analizar el tráfico.
+                    Puedes aceptar todas las cookies o configurar cuáles deseas permitir. Para más información, consulta
+                    nuestra <a href="#politica-privacidad">Política de Privacidad</a>.</p>
+                <div class="form-buttons">
+                    <md-outlined-button type="button" id="deny-cookies" class="btn-cancel light-mode"
+                        data-target="modal-cookies">Rechazar</md-outlined-button>
+                    <md-filled-button type="submit" id="accept-cookies" class="light-mode"
+                        data-target="modal-cookies">Aceptar</md-filled-button>
+                </div>
+            </div>
+        </div>
+
+
+        <footer>
+            <p>Copyright 2024</p>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+        <script src="js/script.js"></script>
+        <script type="module" src="js/home.js"></script>
+</body>
+
+</html>

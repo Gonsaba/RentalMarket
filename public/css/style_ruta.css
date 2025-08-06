@@ -1,0 +1,236 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    padding: 0;
+    font-family: 'Poppins';
+    box-sizing: border-box;
+    background-color: #FDFEFE;
+    background-image: url("../img/fondo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #F5F5F5;
+}
+
+#head{
+    display: flex;
+    align-items: center;
+}
+
+.logo{
+    margin-left: 5%;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+}
+
+.user-info span {
+    margin-right: 10px;
+}
+
+.user-icon .material-icons {
+    font-size: 40px;
+    color: #757575;
+}
+
+main {
+    padding-inline: 16.6%;
+}
+
+.content-section {
+    display: flex;
+    justify-content: space-between;
+}
+
+.map-section {
+    flex: 1;
+    margin-right: 20px;
+    position: sticky;
+    top: 20px;
+    /* Ajusta según el espacio que necesites en la parte superior */
+    height: fit-content;
+    /* Ajusta el valor según el espacio superior e inferior que desees */
+    display: grid;
+    justify-content: center;
+}
+
+.fixed-map {
+    position: fixed;
+    top: 20px;
+    /* Ajusta según necesites */
+    width: 300px;
+    /* Ajusta según necesites */
+    height: 400px;
+    /* Ajusta según necesites */
+}
+
+.map-container {
+    margin: 20px 0;
+    display: flex;
+    align-content: center;
+    min-width: -webkit-fill-available;
+}
+
+#list-container {
+    flex: 1;
+    max-width: 800px;
+    min-width: 360px;
+    height: fit-content;
+    min-height: 500px;
+    background-color: #FFFFFF;
+    border: 1px solid #ECEFF1;
+    border-radius: 24px;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+    margin: 20px 0;
+    padding-left: 5px;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.list-container ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: space-around;
+    padding-inline: 10px;
+    font-size: x-large;
+    margin-bottom: 0;
+}
+
+.list-container ul li {
+    font-weight: 600;
+    margin-right: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    /* Asegura que las columnas respeten los anchos especificados */
+    margin-top: 20px;
+}
+
+thead {
+    color: #546E7A;
+}
+
+input[type="checkbox" i] {
+    color: #CFD8DC;
+    border-radius: 4px;
+    border-color: #CFD8DC;
+    border-width: 1px;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th:last-child,
+td:last-child {
+    text-align: center;
+}
+
+th:nth-child(2),
+td:nth-child(2) {
+    width: 55%;
+}
+
+/*
+footer {
+    text-align: center;
+    padding: 10px 0;
+    background-color: #F5F5F5;
+    position: static;
+    width: 100%;
+    bottom: 0;
+}*/
+
+footer {
+    height: 100px;
+    background-color: #F5F5F5;
+    text-align: center;
+    padding-top: 10px;
+    bottom: 0;
+}
+
+#user-name{
+    font-size: 24px;
+}
+
+main {
+    min-height: 100%;
+    /*margin-bottom: -150px;*/
+}
+
+.list-header {
+    display: flex;
+    align-items: center;
+}
+
+.list-header-left {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.list-name {
+    margin-inline: 30px;
+}
+
+.list-header-left .item-count {
+    margin-left: 10px;
+    padding: 5px;
+    border-radius: 8px;
+    color: #546E7A;
+    background-color: #FFFFFF;
+    /* color: #546E7A; */
+}
+
+.list-header-right {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+#go-back {
+    cursor: pointer;
+}
+
+@media (max-width: 1500px) {
+    .content-section {
+        flex-direction: column;
+        align-items: center;
+        /* Centrar los elementos horizontalmente */
+    }
+
+    .map-section {
+        position: static;
+        /* Cambiar de sticky a estático */
+        width: 100%;
+        /* Asegurar que el mapa ocupe todo el ancho disponible */
+        margin-bottom: 20px;
+        /* Espacio entre el mapa y la lista */
+    }
+
+    #list-container {
+        width: 100%;
+        /* Asegurar que la lista ocupe todo el ancho disponible */
+        min-height: unset;
+        margin-bottom: 40px;
+    }
+}

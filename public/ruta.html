@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style_ruta.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <script src="https://esm.run/@material/web/all.js" type="module"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <!-- Cargar Leaflet desde CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <!-- Cargar Axios desde CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <title>Rental Market</title>
+    <style>
+        :root {
+            --md-filled-button-container-shape: 16px;
+            --md-filled-button-label-text-font: Poppins;
+            --md-sys-color-primary: #01A447;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-outlined-button-container-shape: 12px;
+            --md-outlined-button-label-text-font: Poppins;
+            --md-filled-tonal-button-container-color: #b1ddc4;
+            --md-filled-tonal-button-label-text-font: Poppins;
+            --md-ref-typeface-plain: Poppins;
+        }
+
+        md-filled-button,
+        md-outlined-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            margin: 5px;
+
+            margin-top: auto;
+            align-self: flex-end;
+            --_outline-color:var(--md-sys-color-primary);
+        }
+
+        md-outlined-text-field {
+            border: 1px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="/img/logo.png" width="60" height="60" alt="Logo de Rental Market que representa un carro de la compra y una carretera">
+        </div>
+        <div class="user-info">
+            <span id="user-name"></span>
+            <img src="/img/user_avatar.png" alt="Avatar de usuario que representa a un chico con gafas de skí verdes y una camiseta naranja">
+        </div>
+    </header>
+
+    <main>
+        <div class="list-header">
+            <div class="list-header-left">
+                <span id="go-back" class="material-symbols-outlined">chevron_left</span>
+                <h2 class="list-name">Ruta calculada</h2>
+                <p class="list-id" data-id="${listId}"></p>
+            </div>
+            <div class="list-header-right">
+                <!--<span class="material-symbols-outlined more-horiz">more_horiz</span>-->
+            </div>
+        </div>
+        <section class="content-section">
+            <!-- Selector de transporte 
+            <div>
+                <label for="transporte">Elige el medio de transporte:</label>
+                <select id="transporte">
+                    <option value="driving">Vehículo</option>
+                    <option value="walking">A pie</option>
+                </select>
+                <button onclick="trazarRuta()">Trazar Ruta</button>
+            </div>-->
+            <div class="map-section">
+                <div class="map-container">
+                    <div id="map" style="width: 600px; height: 500px; border-radius: 17px;"></div>
+                </div>
+            </div>
+            <div id="list-container"></div>
+        </section>
+    </main>
+    <script type="module" src="js/ruta.js"></script>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+</body>
+
+</html>

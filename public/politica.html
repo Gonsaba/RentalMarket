@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style_ruta.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Icons" rel="stylesheet">
+    <script src="https://esm.run/@material/web/all.js" type="module"></script>
+    <title>Rental Market</title>
+    <style>
+        :root {
+            --md-filled-button-container-shape: 16px;
+            --md-filled-button-label-text-font: Poppins;
+            --md-sys-color-primary: #01A447;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-outlined-button-container-shape: 12px;
+            --md-outlined-button-label-text-font: Poppins;
+            --md-filled-tonal-button-container-color: #b1ddc4;
+            --md-filled-tonal-button-label-text-font: Poppins;
+            --md-ref-typeface-plain: Poppins;
+        }
+
+        md-filled-button,
+        md-outlined-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            margin: 5px;
+
+            margin-top: auto;
+            /* Empuja el botón hacia el borde inferior */
+            align-self: flex-end;
+            /* Opcional: Alinea el botón al final del contenido */
+        }
+
+        md-outlined-text-field {
+            border: 1px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">
+            <img src="/img/logo.png" width="60" height="60" alt="Logo de Rental Market que representa un carro de la compra y una carretera">
+        </div>
+        <div class="user-info">
+            <span id="user-name"></span>
+            <img src="/img/user_avatar.png" alt="Avatar de usuario que representa a un chico con gafas de skí verdes y una camiseta naranja">
+        </div>
+    </header>
+
+    <main>
+        <div id="head">
+            <span id="go-back" class="material-symbols-outlined">chevron_left</span>
+            <h1 class="list-name">Politica de Privacidad y Condiciones</h1>
+        </div>
+
+        <section id="introduccion">
+            <h2>Introducción</h2>
+            <p>Nos tomamos muy en serio la privacidad de nuestros usuarios. Esta página explica cómo recopilamos,
+                usamos y protegemos tus datos personales, en cumplimiento con el Reglamento General de Protección de
+                Datos (RGPD) y la Ley Orgánica de Protección de Datos y Garantía de los Derechos Digitales
+                (LOPDGDD).</p>
+        </section>
+
+        <section id="recopilacion-datos">
+            <h2>Recopilación de Datos</h2>
+            <p>Recopilamos y tratamos la información personal que nos proporcionas cuando utilizas nuestros
+                servicios, como tu nombre, correo electrónico y cualquier otro dato que nos facilites a través de
+                formularios o al utilizar nuestra plataforma.</p>
+        </section>
+
+        <section id="consentimiento-informado">
+            <h2>Consentimiento Informado</h2>
+            <p>Al utilizar nuestros servicios, das tu consentimiento explícito para el tratamiento de tus datos
+                personales de acuerdo con esta política. Tienes el derecho de retirar tu consentimiento en cualquier
+                momento.</p>
+        </section>
+
+        <section id="cookies">
+            <h2>Uso de Cookies</h2>
+            <p>Utilizamos cookies para mejorar la experiencia del usuario en nuestro sitio web. Las cookies son
+                pequeños archivos de texto que se almacenan en tu dispositivo para personalizar el contenido y los
+                anuncios. Puedes configurar tu navegador para rechazar las cookies o para que te avise cuando se
+                envíen cookies.</p>
+        </section>
+
+        <section id="terminos-condiciones">
+            <h2>Términos y Condiciones de Uso</h2>
+            <p>El uso de nuestro sitio web está sujeto a los siguientes términos y condiciones:</p>
+            <ul>
+                <li>No debes usar el sitio de manera ilegal o no autorizada.</li>
+                <li>Nos reservamos el derecho de modificar o desactivar temporal o permanentemente nuestro sitio web
+                    sin previo aviso.</li>
+                <li>No somos responsables de los daños directos o indirectos que puedan surgir del uso del sitio.
+                </li>
+            </ul>
+        </section>
+
+        <section id="derechos-usuario">
+            <h2>Derechos de los Usuarios</h2>
+            <p>De acuerdo con la legislación vigente, tienes derecho a:</p>
+            <ul>
+                <li>Solicitar el acceso a tus datos personales.</li>
+                <li>Solicitar la rectificación o eliminación de tus datos personales.</li>
+                <li>Limitar el tratamiento de tus datos personales u oponerte al tratamiento.</li>
+                <li>Solicitar la portabilidad de tus datos a otro proveedor de servicios.</li>
+            </ul>
+            <p>Para ejercer estos derechos, puedes ponerte en contacto con nosotros a través de nuestro correo
+                electrónico de atención al cliente.</p>
+        </section>
+
+        <section id="modificaciones">
+            <h2>Modificaciones a esta Política</h2>
+            <p>Nos reservamos el derecho de modificar esta política de privacidad en cualquier momento. Cualquier
+                cambio será publicado en esta página y, si es necesario, notificado a los usuarios.</p>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Rental Market. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/politica.js"></script>
+</body>
+
+</html>
