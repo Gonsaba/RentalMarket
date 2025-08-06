@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Toggle Example</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Toggle Plugin CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/css/bootstrap5-toggle.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>Ejemplo de Bootstrap Toggle</h1>
+        <input type="checkbox" checked data-toggle="toggle" data-on="Activo" data-off="Inactivo" data-onstyle="success" data-offstyle="danger">
+    </div>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Bootstrap Toggle Plugin JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/js/bootstrap5-toggle.jquery.min.js"></script>
+
+    <script>
+        // Asegúrate de inicializar el plugin una vez que el DOM esté listo
+        $(document).ready(function () {
+            // Inicializa todos los toggles en la página
+            $('[data-toggle="toggle"]').bootstrapToggle();
+
+            // Ejemplo: Evento cuando el toggle cambia
+            $('[data-toggle="toggle"]').change(function () {
+                if ($(this).prop('checked')) {
+                    console.log('El toggle está activado.');
+                } else {
+                    console.log('El toggle está desactivado.');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

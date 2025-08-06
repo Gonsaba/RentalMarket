@@ -4,7 +4,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const cancelButtons = document.querySelectorAll('.btn-cancel');
     const acceptButtons = document.querySelectorAll('.btn-accept');
     const addProductButton = document.getElementById('add-product-btn');
-    const productTable = document.getElementById('product-table').getElementsByTagName('tbody')[0];
+    //const productTable = document.getElementById('product-table').getElementsByTagName('tbody')[0];
+    const productTable = document.getElementById('product-table');
+    var productTableElement;
+
+    if (productTable) {
+        productTableElement = productTable.getElementsByTagName('tbody')[0];
+    }
 
     const editAddProductButton = document.getElementById('edit-add-product-btn');
     const editProductTable = document.getElementById('edit-product-table').getElementsByTagName('tbody')[0];
@@ -42,7 +48,18 @@ document.addEventListener('DOMContentLoaded', function () {
     function resetFilas() {
         const productTableBody = document.getElementById('product-table').querySelector('tbody');
         productTableBody.innerHTML = `
-            
+            <tr class="product-row">
+                <td class="nombre">
+                    <input type="text" class="autocomplete" name="name" list="product-suggestions">
+                        <datalist id="product-suggestions"></datalist>
+                </td>
+                <td class="unidades">
+                    <input type="number" name="units" value="1">
+                </td>
+                <td class="close">
+                    <span class="material-symbols-outlined">close</span>
+                </td>
+            </tr>
         `;
         totalFilas();
         // Añadir autocompletado al campo reiniciado
@@ -51,21 +68,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
     //Añadir fila de producto en "+ Añadir lista"
     function addProductRow() {
-        const newRow = productTable.insertRow();
+        const productTableBody = productTable.getElementsByTagName('tbody')[0];
+        const newRow = productTableBody.insertRow();
         newRow.classList.add('product-row');
         newRow.innerHTML = `
             <td class="nombre">
-                <input type="text" class="autocomplete light-mode" name="name" list="product-suggestions">
+                <input type="text" class="autocomplete" name="name" list="product-suggestions">
                 <datalist id="product-suggestions"></datalist>
             </td>
             <td class="unidades">
-                <input type="number" class="light-mode" name="units" min="1">
+                <input type="number" name="units" min="1" value="1">
             </td>
             <td class="close">
                 <span class="material-symbols-outlined">close</span>
             </td>
         `;
-        addAutocomplete(newRow.querySelector('input[name="name"]')); // Añadir autocompletado al nuevo campo
+        addAutocomplete_prod(newRow.querySelector('input[name="name"]')); // Añadir autocompletado al nuevo campo
         totalFilas();
         cargaModal();
     }
@@ -77,22 +95,25 @@ document.addEventListener('DOMContentLoaded', function () {
         newRow.innerHTML = `
             <td style="display: none;"><input class="edit-id-producto" name="id"></input></td>
             <td class="nombre">
-                <input type="text" class="autocomplete edit-name-producto light-mode" name="name" list="product-suggestions">
+                <input type="text" class="autocomplete edit-name-producto" name="name" list="product-suggestions">
                 <datalist id="product-suggestions"></datalist>
             </td>
-            <td style="display: none;"><input class="edit-marca-producto light-mode" name="marca"></input></td>
-            <td style="display: none;"><input class="edit-detalles-producto light-mode" name="detalles"></input></td>
-            <td class="unidades"><input type="number" class="edit-unidades-producto light-mode" name="unidades"></input></td>
+            <td style="display: none;"><input class="edit-marca-producto" name="marca"></input></td>
+            <td style="display: none;"><input class="edit-detalles-producto" name="detalles"></input></td>
+            <td class="unidades"><input type="number" class="edit-unidades-producto" name="unidades" min="1" value="1"></input></td>
             <td class="close"><span class="material-symbols-outlined">close</span></td>
         `;
-        addAutocomplete(newRow.querySelector('input[name="name"]')); // Añadir autocompletado al nuevo campo
+        addAutocomplete_prod(newRow.querySelector('input[name="name"]')); // Añadir autocompletado al nuevo campo
         cargaModal();
     }
 
     //Actualiza numero de filas al mostrar modal crear lista
-    document.getElementById('trigger-list').addEventListener('click', () => {
-        totalFilas();
-    });
+    const triggerList = document.getElementById('trigger-list');
+    if (triggerList) {
+        triggerList.addEventListener('click', () => {
+            totalFilas();
+        });
+    }
 
     //Ocultar ventanas modales y resetear valores al pulsar Cancelar
     cancelButtons.forEach(button => {
@@ -111,19 +132,22 @@ document.addEventListener('DOMContentLoaded', function () {
     acceptButtons.forEach(button => {
         button.addEventListener('click', function () {
             const targetId = this.getAttribute('data-target');
-            document.getElementById(targetId).style.display = 'none';
-            const form = document.getElementById(targetId).querySelector('form');
-            if (form) {
-                //form.reset();
-                //resetFilas();
-                //window.location.reload();
+            if (targetId != 'modal-password') {
+                document.getElementById(targetId).style.display = 'none';
+                console.log("OCULTANDO MODAL: ", targetId);
+                const form = document.getElementById(targetId).querySelector('form');
+                if (form) {
+                    //form.reset();
+                    //resetFilas();
+                    //window.location.reload();
+                }
             }
         });
     });
 
-    //Mostrar sugerencias
-    function showSuggestions(inputElement, suggestions) {
-        clearSuggestions(inputElement);
+    //Mostrar sugerencias de productos
+    function showSuggestions_prod(inputElement, suggestions) {
+        clearSuggestions_prod(inputElement);
         const dataList = document.getElementById('product-suggestions');
         suggestions.forEach(suggestion => {
             const option = document.createElement('option');
@@ -132,33 +156,75 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    //Limpiar sugerencias
-    function clearSuggestions() {
+    //Mostrar sugerencias
+    function showSuggestions_loc(inputElement, suggestions) {
+        console.log("Sugestion recibida: " + suggestions);
+        clearSuggestions_loc(inputElement);
+        const dataList = document.getElementById('location-suggestions');
+        suggestions.forEach(suggestion => {
+            const option = document.createElement('option');
+            option.value = suggestion.nombre;
+            dataList.appendChild(option);
+        });
+    }
+
+    //Limpiar sugerencias de productos
+    function clearSuggestions_prod() {
         const dataList = document.getElementById('product-suggestions');
         dataList.innerHTML = '';
     }
 
-    //Autocompletado
-    window.addAutocomplete = function addAutocomplete(inputElement) {
+    //Limpiar sugerencias de direcciones
+    function clearSuggestions_loc() {
+        const dataList = document.getElementById('location-suggestions');
+        dataList.innerHTML = '';
+    }
+
+    //Autocompletado para productos
+    window.addAutocomplete_prod = function addAutocomplete_prod(inputElement) {
         inputElement.addEventListener('input', async () => {
             const searchTerm = inputElement.value;
             if (searchTerm.length < 2) {
-                clearSuggestions(inputElement);
+                clearSuggestions_prod(inputElement);
                 return;
             }
             const response = await fetch(`/autocomplete/products?term=${searchTerm}`);
             const suggestions = await response.json();
-            showSuggestions(inputElement, suggestions);
+            showSuggestions_prod(inputElement, suggestions);
         });
     }
 
-    //Añadir autocompletado a los campos existentes al cargar la página
+    //Autocompletado para direcciones de OpenStreetMap
+    window.addAutocomplete_loc = function addAutocomplete_loc(inputElement) {
+        inputElement.addEventListener('input', async () => {
+            const searchTerm = inputElement.value;
+            if (searchTerm.length < 2) {
+                clearSuggestions_loc(inputElement);
+                return;
+            }
+            const response = await fetch(`/autocomplete/locations?term=${searchTerm}`);
+            const suggestions = await response.json();
+            showSuggestions_loc(inputElement, suggestions);
+        });
+    }
+
+    //Añadir autocompletado a los campos existentes de productos al cargar la página
     document.querySelectorAll('#product-table .autocomplete').forEach(input => {
-        addAutocomplete(input);
+        addAutocomplete_prod(input);
     });
 
     document.querySelectorAll('#edit-product-table .autocomplete').forEach(input => {
-        addAutocomplete(input);
+        addAutocomplete_prod(input);
+    });
+
+    //Añadir autocompletado a los campos existentes de direcciones al cargar la página
+    document.querySelectorAll('#location .autocomplete-loc').forEach(input => {
+        addAutocomplete_loc(input);
+        console.log("Location capturada: ", input);
+    });
+
+    document.querySelectorAll('#edit-address .autocomplete-loc').forEach(input => {
+        addAutocomplete_loc(input);
     });
 
     //Llama función de añadir fila cuando se pulsa "+ Añadir producto" en "+ Añadir lista"

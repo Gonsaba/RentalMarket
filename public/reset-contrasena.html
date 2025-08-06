@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light" id="htmlPage">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Restablecer contraseña</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="/img/logo_icon.png">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 22px !important;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            padding: 32px 24px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #01A447;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 24px;
+            line-height: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #222;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            width: 100%;
+            background: #01A447;
+            color: #fff;
+            border: none;
+            border-radius: 16px;
+            padding: 12px 0;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #018a3a;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #01A447;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .message {
+            color: #01A447;
+            font-size: 14px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        md-filled-button,
+        md-outlined-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            margin: 5px;
+            margin-top: auto;
+            align-self: flex-end;
+            --_outline-color: var(--md-sys-color-primary);
+        }
+
+        md-outlined-text-field {
+            border: 1px;
+            border-radius: 16px;
+        }
+    </style>
+</head>
+
+<body id="body-contrasena">
+    <div class="container mt-5 p-4 rounded shadow">
+        <div class="h4 fw-bold text-success mb-3">Restablecer contraseña</div>
+        <div class="mb-2">Introduce tu nueva contraseña y confírmala para completar el proceso de recuperación.</div>
+        <form id="resetForm" class="mt-4">
+            <div class="form-group">
+                <label for="password" class="Title">Nueva contraseña</label>
+                <input type="password" id="password" name="password" required minlength="6" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword" class="Title">Confirmar contraseña</label>
+                <input type="password" id="confirmPassword" name="confirmPassword" required minlength="6" autocomplete="new-password">
+            </div>
+            <button type="submit" class="btn">Restablecer</button>
+            <div class="message" id="message"></div>
+        </form>
+    </div>
+    <script>
+        // ESTABLECE EL VALOR DE UNA COOKIE
+        function setCookie(nombre, valor, dias) {
+            const fecha = new Date();
+            fecha.setTime(fecha.getTime() + (dias * 24 * 60 * 60 * 1000));
+            const expires = "expires=" + fecha.toUTCString();
+            document.cookie = nombre + "=" + valor + ";" + expires + ";path=/";
+        }
+
+        // RECUPERA EL VALOR DE UNA COOKIE
+        function getCookie(nombre) {
+            const nombreCookie = nombre + "=";
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                let cookie = cookies[i];
+                while (cookie.charAt(0) == ' ') {
+                    cookie = cookie.substring(1);
+                }
+                if (cookie.indexOf(nombreCookie) == 0) {
+                    return cookie.substring(nombreCookie.length, cookie.length);
+                }
+            }
+            return "";
+        }
+
+        // ESTABLECE EL TEMA OSCURO
+        function putDark() {
+            const listBoxes = document.querySelectorAll(".list-box");
+            const locationBoxes = document.querySelectorAll(".location-box");
+            document.getElementById('htmlPage').setAttribute('data-bs-theme', 'dark');
+
+            // Recorrer cada elemento y establecer el atributo "data-bs-theme" a "dark"
+            listBoxes.forEach(listBox => {
+                listBox.setAttribute('data-bs-theme', 'dark');
+            });
+            locationBoxes.forEach(locationBox => {
+                locationBox.setAttribute('data-bs-theme', 'dark');
+            });
+
+            //Establecer cookie para las demás páginas
+            setCookie("tema", "dark", 10);
+        }
+
+        // ESTABLECE EL TEMA CLARO
+        function putLight() {
+            const listBoxes = document.querySelectorAll(".list-box");
+            const locationBoxes = document.querySelectorAll(".location-box");
+            document.getElementById('htmlPage').setAttribute('data-bs-theme', 'light');
+
+            // Recorrer cada elemento y establecer el atributo "data-bs-theme" a "dark"
+            listBoxes.forEach(listBox => {
+                listBox.setAttribute('data-bs-theme', 'light');
+            });
+            locationBoxes.forEach(locationBox => {
+                locationBox.setAttribute('data-bs-theme', 'light');
+            });
+
+            //Establecer cookie para las demás páginas
+            setCookie("tema", "light", 10);
+        }
+
+        function applyTheme() {
+            const tema = getCookie("tema");
+
+            if (tema === "dark") {
+                putDark();
+            } else {
+                putLight();
+            }
+        }
+        // Función para obtener parámetros de la URL
+        function getQueryParam(param) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(param);
+        }
+
+        // Llamada al backend para obtener el ID del usuario usando el token
+        async function getUserIdByToken(token) {
+            const response = await fetch(`/getUserIdByToken?token=${encodeURIComponent(token)}`, {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' },
+            });
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const data = await response.json();
+            return data.userId; // Asegúrate de que el backend devuelva el ID del usuario
+        }
+
+        // Obtener el token de la URL
+        const resetToken = getQueryParam('token');
+        let userId;
+        if (resetToken) {
+            getUserIdByToken(resetToken).then(id => {
+                userId = id;
+            }).catch(error => {
+                console.error("Error al obtener el ID del usuario:", error);
+            });
+        }
+
+        document.getElementById('resetForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            
+            const newPassword = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const messageDiv = document.getElementById('message');
+
+            if (newPassword !== confirmPassword) {
+                messageDiv.textContent = "Las contraseñas no coinciden.";
+                return;
+            }
+
+            if (!userId) {
+                messageDiv.textContent = "Error: ID de usuario no encontrado.";
+                return;
+            }
+
+            const response = await fetch(`/reset-contrasena/${userId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ resetToken, newPassword })
+            });
+            const data = await response.json();
+            if (response.ok) {
+                messageDiv.style.color = "#01A447";
+                messageDiv.textContent = "Contraseña restablecida correctamente.";
+            } else {
+                messageDiv.style.color = "#e53935";
+                messageDiv.textContent = data.error || "Error al restablecer la contraseña.";
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            applyTheme();
+        });
+    </script>
+</body>
+
+</html>

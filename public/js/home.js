@@ -1,22 +1,135 @@
-document.addEventListener('DOMContentLoaded', async () => {
+// ESTABLECE EL VALOR DE UNA COOKIE
+function setCookie(nombre, valor, dias) {
+    const fecha = new Date();
+    fecha.setTime(fecha.getTime() + (dias * 24 * 60 * 60 * 1000));
+    const expires = "expires=" + fecha.toUTCString();
+    document.cookie = nombre + "=" + valor + ";" + expires + ";path=/";
+}
 
-    document.getElementById('user-name').textContent = await getUserName();
+// RECUPERA EL VALOR DE UNA COOKIE
+function getCookie(nombre) {
+    const nombreCookie = nombre + "=";
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i];
+        while (cookie.charAt(0) == ' ') {
+            cookie = cookie.substring(1);
+        }
+        if (cookie.indexOf(nombreCookie) == 0) {
+            return cookie.substring(nombreCookie.length, cookie.length);
+        }
+    }
+    console.log("NO SE ENCONTRÓ LA COOKIE");
+    return "";
+}
+
+// ESTABLECE EL TEMA OSCURO
+function putDark() {
+    const listBoxes = document.querySelectorAll(".list-box");
+    const locationBoxes = document.querySelectorAll(".location-box");
+    document.getElementById('htmlPage').setAttribute('data-bs-theme', 'dark');
+
+    // Recorrer cada elemento y establecer el atributo "data-bs-theme" a "dark"
+    listBoxes.forEach(listBox => {
+        listBox.setAttribute('data-bs-theme', 'dark');
+    });
+    locationBoxes.forEach(locationBox => {
+        locationBox.setAttribute('data-bs-theme', 'dark');
+    });
+
+    //Establecer cookie para las demás páginas
+    setCookie("tema", "dark", 10);
+}
+
+// ESTABLECE EL TEMA CLARO
+function putLight() {
+    const listBoxes = document.querySelectorAll(".list-box");
+    const locationBoxes = document.querySelectorAll(".location-box");
+    document.getElementById('htmlPage').setAttribute('data-bs-theme', 'light');
+
+    // Recorrer cada elemento y establecer el atributo "data-bs-theme" a "dark"
+    listBoxes.forEach(listBox => {
+        listBox.setAttribute('data-bs-theme', 'light');
+    });
+    locationBoxes.forEach(locationBox => {
+        locationBox.setAttribute('data-bs-theme', 'light');
+    });
+
+    //Establecer cookie para las demás páginas
+    setCookie("tema", "light", 10);
+}
+
+function applyTheme() {
+    const tema = getCookie("tema");
+
+    if (tema === "dark") {
+        putDark();
+    } else {
+        putLight();
+    }
+}
+
+// CIERRA SESIÓN
+function logout() {
+    // Elimina el token del local storage
+    localStorage.removeItem('token');
+
+    document.cookie = "token=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+
+    // Redirije a login
+    window.location.href = '/logout';
+}
+
+// OBTIENE TOKEN JWT DE LA URL
+function getJwtFromQuery() {
+    const params = new URLSearchParams(window.location.search);
+    console.log("PARAMS: ", params);
+    return params.get('token');
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    //Obtener token de seguridad
+    const jwtToken = getCookie('token');
+
+    // Si existe token, lo guardamos en localStorage y limpiamos el query params de la URL por seguridad
+    if (jwtToken) {
+        localStorage.setItem('token', jwtToken);
+    }else{
+        console.log("No existe token");
+    }
+
+    setPreferencias();
+
+    const userDetails = await getUserDetails();
+    if (userDetails) {
+        document.getElementById('user-name').textContent = userDetails.userName;
+        document.getElementById('user-id').textContent = userDetails.userId;
+    } else {
+        var myToastEl = document.getElementById('warningToast')
+        var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+        var toastBody = myToastEl.querySelector('.toast-body');
+        toastBody.textContent = `No se ha podido recuperar el usuario actual`;
+        myToast.show();
+    }
+
+    applyTheme();
 
     //Obtiene el nombre del usuario
-    async function getUserName() {
+    async function getUserDetails() {
         const token = localStorage.getItem('token');
+        console.log("TOKEN EN GETUSERDETAILS: ", token);
         try {
-            const response = await fetch('/getUserName', {
+            const response = await fetch('/getUserDetails', {
                 method: 'GET',
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
             });
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-
-            const userName = await response.json();
-            let userNameValue = userName[0].nombre;
-            return userNameValue;
+            const userDetails = await response.json();
+            let userId = userDetails.id;
+            let userName = userDetails.name[0].nombre;
+            return { userId: userId, userName: userName };
         } catch (error) {
             console.error('Error al obtener ubicaciones:', error);
         }
@@ -41,74 +154,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    let nombre = '';
-    let poblacion = '';
-    let calle = '';
-    let num = '';
-    let portal = '';
-    let piso = '';
-
-    document.getElementById('name-location').addEventListener('input', function () {
-        nombre = this.value.trim();
-        console.log("Nombre: ", nombre);
-    });
-
-    document.getElementById('poblacion-location').addEventListener('input', function () {
-        poblacion = this.value.trim();
-        console.log("Poblacion: ", poblacion);
-    });
-
-    document.getElementById('calle-location').addEventListener('input', function () {
-        calle = this.value.trim();
-        console.log("Direccion: ", calle);
-    });
-
-    document.getElementById('num-location').addEventListener('input', function () {
-        num = this.value.trim();
-        console.log("Direccion: ", num);
-    });
-
-    document.getElementById('portal-location').addEventListener('input', function () {
-        portal = this.value.trim();
-        console.log("Direccion: ", portal);
-    });
-
-    document.getElementById('piso-location').addEventListener('input', function () {
-        piso = this.value.trim();
-        console.log("Direccion: ", piso);
-    });
-
     //CREAR UBICACIÓN
-    document.getElementById('submit-location').addEventListener('click', async function (e) {
-        //document.getElementById('location-form').addEventListener('submit', async function (e) {
-        e.preventDefault();
-        //const nombre = document.getElementById('name-location').value.trim();
-        //const direccion = document.getElementById('address').value.trim();
-
-        console.log("Nombre: ", nombre);
-        console.log("Poblacion: ", poblacion);
-        console.log("Calle: ", calle);
-        console.log("Num: ", num);
-        console.log("Portal: ", portal);
-        console.log("Piso: ", piso);
-
-        if (nombre === '' || calle === '' || poblacion === '' || calle === '' || num === '') {
-            alert('Por favor, complete los campos obligatorios.');
-            return;
-        }
-
-        let direccion = `Calle ${calle} ${num} ${portal} ${piso} ${poblacion}`;
-        console.log("Dirección completa: ", direccion);
-
-        const coords = await geocodeAddress(direccion);
+    async function createLocation(nombre, direccion, coords) {
         const token = localStorage.getItem('token');
-
-        console.log("Coords en home.js: ", coords);
-
         try {
-            console.log("Nombre: ", nombre);
-            console.log("Coords: ", coords);
-
             const response = await fetch('/createUbi', {
                 method: 'POST',
                 headers: {
@@ -119,40 +168,48 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
 
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            else if (response.ok) {
+                var myToastEl = document.getElementById('successToast')
+                var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+                var toastBody = myToastEl.querySelector('.toast-body');
+                toastBody.textContent = `Ubicación añadida correctamente.`;
+                myToast.show();
+            }
 
             const data = await response.json();
 
-            //window.location.reload();
+            const locationsDiv = document.querySelector('.locations');
+            const locationBox = document.createElement('div');
+            locationBox.classList.add('location-box');
+            locationBox.innerHTML = `
+                <div class="location-header">
+                    <h4 class="loc-name">${nombre}</h4>
+                    <span class="material-symbols-outlined more-horiz"> more_horiz </span>
+                    <p class="loc-id" data-id="${data.id}"></p>
+                    <p class="loc-coords" style="display: none;">${coords.lat},${coords.lon}</p>
+                </div>
+                <p class="address">${direccion}</p>
+            `;
+            locationsDiv.appendChild(locationBox);
+            initializeMoreButtonsUbicaciones();
+            inicializaTriggers();
+            applyTheme();
 
-            alert('Ubicación creada');
-
+            return data;
         } catch (error) {
-            alert(`Error: ${error.message}`);
+            var myToastEl = document.getElementById('warningToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Ha ocurrido un error al procesar tu solicitud: ${error.message}`;
+            myToast.show();
+
+            return null;
         }
-    });
+    }
 
     //EDITAR UBICACIÓN
-    document.getElementById('edit-location').addEventListener('click', async function (e) {
-        e.preventDefault();
-        const nombre = document.getElementById('edit-name-location').value.trim();
-        /*const calle = document.getElementById('edit-calle-location').value.trim();
-        const num = document.getElementById('edit-num-location').value.trim();
-        const portal = document.getElementById('edit-portal-location').value.trim();
-        const piso = document.getElementById('edit-piso-location').value.trim();
-        const poblacion = document.getElementById('edit-poblacion-location').value.trim();*/
-        const locationId = document.getElementById('loc-id-edit').value.trim();
-        const direccion = document.getElementById('edit-address').value.trim();
-
-        //let direccion = `Calle ${calle} ${num} ${portal} ${piso} ${poblacion}`;
-
-        if (nombre === '' || direccion === '') {
-            alert('Por favor, complete todos los campos.');
-            return;
-        }
-
-        const coords = await geocodeAddress(direccion);
+    async function editLocation(locationId, nombre, direccion, coords) {
         const token = localStorage.getItem('token');
-
         try {
             const response = await fetch(`/editUbi/${locationId}`, {
                 method: 'PUT',
@@ -164,6 +221,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
 
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            else if (response.ok) {
+                var myToastEl = document.getElementById('successToast')
+                var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+                var toastBody = myToastEl.querySelector('.toast-body');
+                toastBody.textContent = `Ubicación editada correctamente.`;
+                myToast.show();
+            }
 
             const data = await response.json();
 
@@ -174,23 +238,26 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (locationBox) {
                 locationBox.querySelector('.loc-name').textContent = nombre;
                 locationBox.querySelector('.address').textContent = direccion;
-                document.getElementById('modal-location-edit').style.display = 'none';
-                alert('Ubicación editada');
+                document.getElementById('modal-location').style.display = 'none';
             } else {
                 console.error('Error: No se encontró locationBox con ID:', locationId);
             }
+            return data;
         } catch (error) {
-            alert(`Error: ${error.message}`);
+            var myToastEl = document.getElementById('warningToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Ha ocurrido un error al procesar tu solicitud: ${error.message}`;
+
+            myToast.show();
+            return null;
         }
-    });
+    }
 
     //ELIMINAR UBICACIÓN
     document.getElementById('delete-location').addEventListener('click', async function (e) {
         e.preventDefault();
         const locationId = document.getElementById('loc-id-delete').value.trim();
-
-        console.log('ID: ', locationId);
-
         const token = localStorage.getItem('token');
 
         try {
@@ -202,6 +269,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             });
 
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+            else if (response.ok) {
+                var myToastEl = document.getElementById('successToast')
+                var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+                var toastBody = myToastEl.querySelector('.toast-body');
+                toastBody.textContent = `Ubicación eliminada correctamente.`;
+                myToast.show();
+            }
 
             const data = await response.json();
 
@@ -211,12 +285,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 
             if (locationBox) {
                 locationBox.remove();
-                alert('Ubicación eliminada');
             } else {
                 console.error('Error: No se encontró locationBox con ID:', locationId);
             }
         } catch (error) {
-            alert(`Error: ${error.message}`);
+            //alert(`Error: ${error.message}`);
+            var myToastEl = document.getElementById('warningToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Ha ocurrido un error al procesar tu solicitud: ${error.message}`;
+
+            myToast.show();
+            return null;
         }
     });
 
@@ -227,23 +307,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         nombreLista = this.value.trim();
     });
 
-    //CREAR LISTA
+    // CREAR LISTA
     document.getElementById('submit-list').addEventListener('click', async function (e) {
         e.preventDefault();
-        //const nombre = document.getElementById('nombreList').value.trim();
-        //const total = document.getElementById('totalList').textContent.trim();
 
+        const nombreLista = document.getElementById('nombreList').value.trim(); // Asegúrate de obtener el nombre de la lista
         if (!nombreLista) {
-            alert('Por favor, introduce un nombre para la lista.');
+            var myToastEl = document.getElementById('warningToast');
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl);
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Por favor, introduce un nombre para la lista.`;
+            myToast.show();
             return;
         }
-
-        /*const productos = Array.from(document.querySelectorAll('#product-table tbody .product-row')).map(row => {
-            return {
-                name: row.querySelector('input[name="name"]').value.trim(),
-                units: row.querySelector('input[name="units"]').value.trim()
-            };
-        });*/
 
         const productos = Array.from(document.querySelectorAll('#product-table tbody .product-row')).map(row => {
             const name = row.querySelector('input[name="name"]').value.trim();
@@ -255,11 +331,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         }).filter(Boolean);  // Filtrar cualquier valor que sea undefined (producto omitido)
 
-
         const totalLista = productos.length;
 
         if (totalLista == null || totalLista == 0) {
-            alert('Añade algún producto antes de guardar la lista.');
+            var myToastEl = document.getElementById('warningToast');
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl);
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Añade algún producto antes de guardar la lista.`;
+            myToast.show();
             return;
         }
 
@@ -274,24 +353,85 @@ document.addEventListener('DOMContentLoaded', async () => {
                 },
                 body: JSON.stringify({ nombreLista, totalLista, productos })
             });
-            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-
             const data = await response.json();
+
             if (response.ok) {
-                alert('Lista creada');
-            } else {
-                alert(`Error: ${data.message}`);
+                const { id, nombreLista, totalLista, insertedProducts } = data;
+                var myToastEl = document.getElementById('successToast');
+                var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl);
+                var toastBody = myToastEl.querySelector('.toast-body');
+                toastBody.textContent = `Lista añadida correctamente.`;
+                myToast.show();
+
+                // Aquí es donde se añade la nueva lista al DOM
+                addListToDOM({ id, nombreLista, totalLista, insertedProducts });
             }
         } catch (error) {
-            alert(`Error: ${error.message}`);
+            var myToastEl = document.getElementById('warningToast');
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl);
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Ha ocurrido un error al procesar tu solicitud: ${error.message}`;
+            myToast.show();
         }
     });
+
+    // Función para añadir la nueva lista al DOM
+    function addListToDOM(data) {
+        const listBox = document.createElement('div');
+        listBox.classList.add('list-box');
+        listBox.setAttribute('data-bs-theme', 'dark');
+        listBox.innerHTML = `
+        <div class="list-header">
+            <div class="list-header-left">
+                <h4 class="list-name">${data.nombreLista}</h4>
+                <span class="item-count">${data.totalLista} artículos</span>
+                <p class="list-id" data-id="${data.id}" style="visibility: hidden"></p>
+            </div>
+            <div class="list-header-right">
+                <span class="material-symbols-outlined more-horiz"> more_horiz </span>
+            </div>
+        </div>
+        <table class="list-table">
+            <thead>
+                <tr>
+                    <th style="display: none;">ID</th>
+                    <th>Nombre</th>
+                    <th style="display: none;">Marca</th>
+                    <th>Unidades</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${data.insertedProducts.map(producto => `
+                    <tr>
+                        <td style="display: none;">${producto.id}</td> <!-- Use the inserted ID -->
+                        <td>${producto.name}</td>
+                        <td style="display: none;">${producto.brand || ''}</td>
+                        <td>${producto.units}</td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
+        <md-filled-button type="submit" class="calcule-rute" value="">Calcular ruta</md-filled-button>
+    `;
+
+        // Añadir la nueva lista al contenedor de listas
+        document.querySelector('.lists').appendChild(listBox);
+
+        //Aplicar tema e inicializar botones
+        applyTheme();
+        initializeMoreButtonsListas();
+        inicializaTriggers();
+
+        // Añadir el evento para calcular la ruta
+        const button = listBox.querySelector('.calcule-rute');
+        button.addEventListener('click', async (e) => calculateRute(e, button));
+    }
 
     //EDITAR LISTA -> Cuando se acepta la edición
     document.getElementById('edit-list').addEventListener('click', async function (e) {
         e.preventDefault();
         const nombre = document.getElementById('edit-name-list').value.trim();
-        const listId = document.getElementById('edit-id-list').value.trim();
+        const listID = document.getElementById('edit-id-list').value.trim();
 
         if (nombre === '') {
             alert('Por favor, complete todos los campos.');
@@ -306,7 +446,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             const idProducto = row.querySelector('.edit-id-producto').value.trim();
             const nombreProducto = row.querySelector('.edit-name-producto').value.trim();
             const marcaProducto = row.querySelector('.edit-marca-producto').value.trim();
-            const detallesProducto = row.querySelector('.edit-detalles-producto').value.trim();
             const unidadesProducto = row.querySelector('.edit-unidades-producto').value.trim();
 
             if (nombreProducto === '' || unidadesProducto === '') {
@@ -318,94 +457,118 @@ document.addEventListener('DOMContentLoaded', async () => {
                 id: idProducto,
                 nombre: nombreProducto,
                 marca: marcaProducto,
-                detalles: detallesProducto,
                 unidades: unidadesProducto
             });
         });
 
         const token = localStorage.getItem('token');
 
-        try {
-            const response = await fetch(`/editList/${listId}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify({ nombre, productos })
+        const response = await fetch(`/editList/${listID}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ nombre, productos })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            var myToastEl = document.getElementById('successToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Lista editada correctamente.`;
+            myToast.show();
+        } else {
+            var myToastEl = document.getElementById('warningToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Ha ocurrido un error al procesar tu solicitud: ${data.message}`;
+            myToast.show();
+        }
+
+        // Actualizar la interfaz con los nuevos datos            
+        const listIDElement = document.querySelector(`.list-id[data-id="${listID}"]`);
+        const listBox = listIDElement ? listIDElement.closest('.list-box') : null;
+
+        if (listBox) {
+            listBox.querySelector('.list-name').textContent = nombre;
+            listBox.querySelector('.item-count').textContent = productos.length + " artículos";
+
+            // Actualizar la tabla de productos en la lista
+            const tbody = listBox.querySelector('.list-table tbody');
+            tbody.innerHTML = ''; // Limpiar el contenido existente
+            productos.forEach(producto => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="display: none;">${producto.id}</td>
+                    <td>${producto.nombre}</td>
+                    <td style="display: none;">${producto.marca}</td>
+                    <td>${producto.unidades}</td>
+                `;
+                tbody.appendChild(row);
             });
 
-            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-
-            const data = await response.json();
-            if (response.ok) {
-                alert('Lista editada en la BD');
-            } else {
-                alert(`Error: ${data.message}`);
-            }
-
-            // Actualizar la interfaz con los nuevos datos            
-            const listIdElement = document.querySelector(`.list-id[data-id="${listId}"]`);
-            const listBox = listIdElement ? listIdElement.closest('.list-box') : null;
-
-            if (listBox) {
-                listBox.querySelector('.list-name').textContent = nombre;
-                listBox.querySelector('.item-count').textContent = productos.length + " artículos";
-
-                // Actualizar la tabla de productos en la lista
-                const tbody = listBox.querySelector('.list-table tbody');
-                tbody.innerHTML = ''; // Limpiar el contenido existente
-                productos.forEach(producto => {
-                    const row = document.createElement('tr');
-                    row.innerHTML = `
-                        <td style="display: none;">${producto.id}</td>
-                        <td>${producto.nombre}</td>
-                        <td style="display: none;">${producto.marca}</td>
-                        <td style="display: none;">${producto.detalles}</td>
-                        <td>${producto.unidades}</td>
-                    `;
-                    tbody.appendChild(row);
-                });
-
-                document.getElementById('modal-list-edit').style.display = 'none';
-            } else {
-                console.error('Error: No se encontró listBox con ID:', listId);
-            }
-        } catch (error) {
-            alert(`Error: ${error.message}`);
+            document.getElementById('modal-list-edit').style.display = 'none';
+        } else {
+            var myToastEl = document.getElementById('warningToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Error: No se encontró listBox con ID: ${listID}`;
+            myToast.show();
         }
     });
 
     //ELIMINAR LISTA
     document.getElementById('delete-list').addEventListener('click', async function (e) {
         e.preventDefault();
-        const listId = document.getElementById('list-id-delete').value.trim();
+        const listID = document.getElementById('list-id-delete').value.trim();
         const token = localStorage.getItem('token');
 
         try {
-            const response = await fetch(`/deleteList/${listId}`, {
+            const response = await fetch(`/deleteList/${listID}`, {
                 method: 'DELETE',
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
             });
 
-            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-
             const data = await response.json();
 
+            if (response.ok) {
+                var myToastEl = document.getElementById('successToast')
+                var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+                var toastBody = myToastEl.querySelector('.toast-body');
+                toastBody.textContent = `Lista eliminada correctamente`;
+                myToast.show();
+            } else {
+                var myToastEl = document.getElementById('warningToast')
+                var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+                var toastBody = myToastEl.querySelector('.toast-body');
+                toastBody.textContent = `Ha ocurrido un error al procesar tu solicitud: ${data.message}`;
+                myToast.show();
+            }
+
             // Actualizar la interfaz con los nuevos datos            
-            const listIdElement = document.querySelector(`.list-id[data-id="${listId}"]`);
-            const listBox = listIdElement ? listIdElement.closest('.list-box') : null;
+            const listIDElement = document.querySelector(`.list-id[data-id="${listID}"]`);
+            const listBox = listIDElement ? listIDElement.closest('.list-box') : null;
 
             if (listBox) {
                 listBox.remove();
-                alert('Lista eliminada');
             } else {
-                console.error('Error: No se encontró listBox con ID:', listId);
+                var myToastEl = document.getElementById('warningToast')
+                var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+                var toastBody = myToastEl.querySelector('.toast-body');
+                toastBody.textContent = `Error: No se encontró listBox con ID: ${listID}`;
+                myToast.show();
             }
         } catch (error) {
-            alert(`Error: ${error.message}`);
+            var myToastEl = document.getElementById('warningToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Error: No se encontró listBox con ID: ${error.message}`;
+            myToast.show();
         }
     });
 
@@ -426,7 +589,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             initializeMoreButtonsUbicaciones();
             inicializaTriggers();
         } catch (error) {
-            console.error('Error al obtener ubicaciones:', error);
+            var myToastEl = document.getElementById('warningToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Error al obtener ubicaciones:: ${error}`;
+            myToast.show();
         }
     }
 
@@ -438,6 +605,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     //INICIALIZAR BOTONES MORE-HORIZ
+    var editedLocation = null;
     function initializeMoreButtonsUbicaciones() {
         const moreButtons = document.querySelectorAll('.more-horiz');
         const popupLoc = document.getElementById('opt-loc');
@@ -453,7 +621,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Determinar cuál popup mostrar basado en el contenedor padre del botón
                 const parentBox = button.closest('.location-box');
                 if (!parentBox) {
-                    console.error('No se encontró el contenedor padre con la clase .location-box');
+                    //console.error('No se encontró el contenedor padre con la clase .location-box');
                     return;
                 }
 
@@ -472,24 +640,37 @@ document.addEventListener('DOMContentLoaded', async () => {
                     // Añadir evento para el botón de editar ubicacion
                     const editButtonLoc = document.getElementById('trigger-location-edit');
                     editButtonLoc.onclick = () => {
+                        // Obtener los datos de la ubicación
                         const locationName = parentBox.querySelector('.loc-name').textContent;
                         const locationAddress = parentBox.querySelector('.address').textContent;
+                        const locationCoords = parentBox.querySelector('.loc-coords').textContent;
+                        const coordsArray = locationCoords.split(',').map(coord => coord.trim());
+                        const coords = {
+                            lat: parseFloat(coordsArray[0]),
+                            lon: parseFloat(coordsArray[1])
+                        };
+                        const locationId = parentBox.querySelector('.loc-id').getAttribute('data-id');
 
-                        /*const calle = locationAddress.match('/^([\w\s]+),?/');
-                        const numero = locationAddress.match('/\s(\d+)\b/');
-                        const  = locationAddress.match('');
-                        const  = locationAddress.match('');
-                        const  = locationAddress.match('');
-                        */
-
-                        const locationID = parentBox.querySelector('.loc-id').getAttribute('data-id');
-
-                        document.getElementById('edit-name-location').value = locationName;
-                        document.getElementById('edit-address').value = locationAddress;
-                        document.getElementById('loc-id-edit').value = locationID;
-
-                        const modal = document.getElementById('modal-location-edit');
-                        modal.style.display = 'flex';
+                        // Rellenar los campos del modal de edición
+                        document.getElementById('address-line1').value = locationAddress;
+                        document.getElementById('address-name').value = locationName;
+                        editedLocation = locationId; // Guardar el ID de la ubicación editada
+                        setTimeout(() => {
+                            if (minimap) {
+                                minimap.feature = {
+                                    type: 'Feature',
+                                    properties: {
+                                        name: locationName,
+                                        address: locationAddress
+                                    },
+                                    geometry: {
+                                        type: 'Point',
+                                        coordinates: [coords.lon, coords.lat]
+                                    }
+                                };
+                                showMap();
+                            }
+                        }, 100);
                     };
 
                     // Añadir evento para el botón de eliminar ubicacion
@@ -521,14 +702,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         ubicaciones.forEach(ubicacion => {
             const locationBox = document.createElement('div');
             locationBox.classList.add('location-box');
-            locationBox.classList.add('light-mode');
 
             const locationHeader = document.createElement('div');
             locationHeader.classList.add('location-header');
+            const coordinatesString = `${ubicacion.coordenadas.coordinates[0]},${ubicacion.coordenadas.coordinates[1]}`;
             locationHeader.innerHTML = `
-                <h3 class="loc-name">${ubicacion.nombre}</h3>
+                <h4 class="loc-name">${ubicacion.nombre}</h4>
                 <span class="material-symbols-outlined more-horiz"> more_horiz </span>
                 <p class="loc-id" data-id="${ubicacion.id}"></p>
+                <p class="loc-coords" style="display: none;">${coordinatesString}</p>
             `;
 
             const locationAddress = document.createElement('p');
@@ -539,6 +721,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             locationBox.appendChild(locationAddress);
             locationsDiv.appendChild(locationBox);
         });
+        applyTheme();
     }
 
     //OBTIENE LISTAS DEL USUARIO
@@ -559,13 +742,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             initializeMoreButtonsListas();
             inicializaTriggers();
         } catch (error) {
-            console.error('Error al obtener listas:', error);
+            //console.error('Error al obtener listas:', error);
         }
     }
 
     //RECUPERAR PRODUCTOS DE UNA LISTA
     async function fetchProductos(listaId) {
         const token = localStorage.getItem('token');
+
         try {
             const response = await fetch(`/listas/${listaId}/productos`, {
                 method: 'GET',
@@ -578,7 +762,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const productos = await response.json();
             return productos;
         } catch (error) {
-            console.error('Error al obtener productos:', error);
+            //console.error('Error al obtener productos:', error);
         }
     }
 
@@ -597,7 +781,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const productosDisponibilidad = await response.json();
             return productosDisponibilidad;
         } catch (error) {
-            console.error('Error al obtener productos:', error);
+            //console.error('Error al obtener productos:', error);
         }
     }
 
@@ -615,38 +799,37 @@ document.addEventListener('DOMContentLoaded', async () => {
         listas.forEach(async lista => {
             const listBox = document.createElement('div');
             listBox.classList.add('list-box');
-            listBox.classList.add('light-mode');
+            listBox.setAttribute("data-bs-theme", "light");
 
             const listHeader = document.createElement('div');
             listHeader.classList.add('list-header');
             listHeader.innerHTML = `
-                <div class="list-header-left">
-                    <h3 class="list-name">${lista.nombre}</h3>
-                    <span class="item-count light-mode">${lista.total} artículos</span>
-                    <p class="list-id" data-id="${lista.id}" style="visibility: hidden"></p>
-                </div>
-                <div class="list-header-right">
-                    <span class="material-symbols-outlined more-horiz"> more_horiz </span>
-                </div>
-            `;
+                    <div class="list-header-left">
+                        <h4 class="list-name">${lista.nombre}</h4>
+                        <span class="item-count">${lista.total} artículos</span>
+                        <p class="list-id" data-id="${lista.id}" style="visibility: hidden"></p>
+                    </div>
+                    <div class="list-header-right">
+                        <span class="material-symbols-outlined more-horiz"> more_horiz </span>
+                    </div>
+                `;
 
             const table = document.createElement('table');
             table.classList.add("list-table");
 
             table.innerHTML = `
-                        <thead>
-                            <tr>
-                                <th class="light-mode" style="display: none;">ID</th>
-                                <th class="light-mode" >Nombre</th>
-                                <th class="light-mode" style="display: none;">Marca</th>
-                                <th class="light-mode" style="display: none;">Detalles</th>
-                                <th class="light-mode" >Unidades</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <!-- Añadir una fila por cada producto -->
-                        </tbody>
-            `;
+                            <thead>
+                                <tr>
+                                    <th style="display: none;">ID</th>
+                                    <th>Nombre</th>
+                                    <th style="display: none;">Marca</th>
+                                    <th>Unidades</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Añadir una fila por cada producto -->
+                            </tbody>
+                `;
 
             const productos = await fetchProductos(lista.id);
 
@@ -674,11 +857,6 @@ document.addEventListener('DOMContentLoaded', async () => {
                 cellMarca.style.display = 'none';
                 row.appendChild(cellMarca);
 
-                const cellDetalles = document.createElement('td');
-                cellDetalles.textContent = producto.detalles;
-                cellDetalles.style.display = 'none';
-                row.appendChild(cellDetalles);
-
                 const cellUnidades = document.createElement('td');
                 cellUnidades.textContent = producto.unidades;
                 row.appendChild(cellUnidades);
@@ -697,8 +875,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             listBox.appendChild(button);
             listsDiv.appendChild(listBox);
 
+            button.addEventListener('click', async (e) => calculateRute(e, button));
+
             initializeMoreButtonsListas();
         });
+        applyTheme();
     }
 
     // Función para inicializar los botones more-horiz y las ventanas modales
@@ -717,7 +898,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 // Determinar cuál popup mostrar basado en el contenedor padre del botón
                 const parentBox = button.closest('.list-box');
                 if (!parentBox) {
-                    console.log('No se encontró el contenedor padre con la clase .list-box');
+                    //console.log('No se encontró el contenedor padre con la clase .list-box');
                     return;
                 }
 
@@ -754,20 +935,18 @@ document.addEventListener('DOMContentLoaded', async () => {
                             const id = row.cells[0].textContent;
                             const nombre = row.cells[1].textContent;
                             const marca = row.cells[2].textContent;
-                            const detalles = row.cells[3].textContent;
-                            const unidades = row.cells[4].textContent;
+                            const unidades = row.cells[3].textContent;
 
                             const editRow = document.createElement('tr');
                             editRow.classList.add("product-row");
                             editRow.innerHTML = `
-                                <td style="display: none;"><input class="edit-id-producto light-mode" name="id" value="${id}"></input></td>
+                                <td style="display: none;"><input class="edit-id-producto" name="id" value="${id}"></input></td>
                                 <td class="nombre">
-                                    <input type="text" class="autocomplete edit-name-producto light-mode" name="name" value="${nombre}" list="product-suggestions"></input>
+                                    <input type="text" class="autocomplete edit-name-producto" name="name" value="${nombre}" list="product-suggestions"></input>
                                     <datalist id="product-suggestions"></datalist>
                                 </td>
-                                <td style="display: none;"><input class="edit-marca-producto light-mode" name="marca" value="${marca}"></input></td>
-                                <td style="display: none;"><input class="edit-detalles-producto light-mode" name="detalles" value="${detalles}"></input></td>
-                                <td class="unidades"><input type="number" class="edit-unidades-producto light-mode" name="unidades" value="${unidades}" min="1"></input></td>
+                                <td style="display: none;"><input class="edit-marca-producto" name="marca" value="${marca}"></input></td>
+                                <td class="unidades"><input type="number" class="edit-unidades-producto" name="unidades" value="${unidades}" min="1"></input></td>
                                 <td class="close"><span class="material-symbols-outlined">close</span></td>
                             `;
                             tableBody.appendChild(editRow);
@@ -776,8 +955,9 @@ document.addEventListener('DOMContentLoaded', async () => {
                         const modal = document.getElementById('modal-list-edit');
                         modal.style.display = 'flex';
 
+                        //Seleccionar los input de donde se obtendrán los terminos
                         document.querySelectorAll('#edit-product-table .autocomplete').forEach(input => {
-                            addAutocomplete(input);
+                            addAutocomplete_prod(input);
                         });
 
                         //Llama a función que activa botones de eliminar productos del modal
@@ -797,13 +977,89 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             });
         });
+        applyTheme();
+    }
+
+    let formUbicacionInitialized = false;
+    let autofillCollection;
+    let minimap;
+
+    // show the minimap
+    function showMap() {
+        const el = document.getElementById("minimap-container");
+        el.classList.remove("none");
+    }
+
+    function hideMap() {
+        const el = document.getElementById("minimap-container");
+        el.classList.add("none");
+    }
+
+    function inicializarFormUbicacion() {
+        if (formUbicacionInitialized) return; // Evita la re-inicialización
+        formUbicacionInitialized = true;
+
+        const ACCESS_TOKEN = "pk.eyJ1IjoiZ29uc2FiYTI3IiwiYSI6ImNtYzNuNXh2ejA3aGQycXF6dHF5YzEwOWEifQ.waiWVzPtWYSnFj0XAy62sQ";
+
+        // Autofill initialization
+        mapboxsearch.config.accessToken = ACCESS_TOKEN;
+
+        // autofill() automatically binds address search to the address-line1 input
+        autofillCollection = mapboxsearch.autofill({
+            options: {
+                streets: false, // disable street search
+            },
+            theme: {
+                cssText: 'z-index: 9999'
+            },
+        });
+
+        // initialize a minimap
+        minimap = new MapboxAddressMinimap();
+        minimap.satelliteToggle = true;
+
+        // append the minimap to the page
+        const minimapContainer = document.getElementById("minimap-container");
+        minimapContainer.appendChild(minimap);
+
+        // when the user selects a suggested address, show the minimap
+        autofillCollection.addEventListener("retrieve", async (e) => {
+            // set the feature on the minimap
+            if (minimap) {
+                minimap.feature = e.detail.features[0];
+                showMap();
+            }
+        });
+
+        // when the form is submitted, use confirmAddress() to confirm the address
+        const form = document.getElementById("address-form");
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const address = {
+                direccion: formData.get("address-line1 address-search"),
+                direccion2: formData.get("address-name")
+            };
+
+            if (!minimap || !minimap.feature) return
+            const coords = {
+                lon: minimap.feature.geometry.coordinates[0],
+                lat: minimap.feature.geometry.coordinates[1]
+            }
+
+            if (editedLocation) {
+                editLocation(editedLocation, address.direccion2, address.direccion, coords);
+            } else {
+                createLocation(address.direccion2, address.direccion, coords);
+            }
+        });
     }
 
     function inicializaTriggers() {
         const modals = {
             'trigger-location': document.getElementById('modal-location'),
             'trigger-list': document.getElementById('modal-list'),
-            'trigger-location-edit': document.getElementById('modal-location-edit'),
+            'trigger-location-edit': document.getElementById('modal-location'),
             'trigger-location-delete': document.getElementById('modal-location-delete'),
             'trigger-list-share': document.getElementById('modal-list-share'),
             'trigger-list-edit': document.getElementById('modal-list-edit'),
@@ -828,6 +1084,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 if (modal) {
                     modal.style.display = 'flex';
+                }
+
+                if (triggerId == 'trigger-location' || triggerId == 'trigger-location-edit') {
+                    const locationMode = triggerId === 'trigger-location' ? 'create' : 'edit';
+                    if (locationMode === 'create') {
+                        editedLocation = null; // Resetear el ID de ubicación editada
+                        document.getElementById('address-form').reset();
+                        document.getElementById('modal-location-title').textContent = 'Añadir ubicación';
+                        document.getElementById('submit-location').textContent = 'Añadir';
+                        hideMap(); // Ocultar el mapa al crear una nueva ubicación
+                    } else {
+                        document.getElementById('modal-location-title').textContent = 'Editar ubicación';
+                        document.getElementById('submit-location').textContent = 'Editar';
+                    }
+                    inicializarFormUbicacion();
                 }
             });
         });
@@ -876,8 +1147,38 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
+    async function setPreferencias() {
+        const user_pref = await getUserPref();
+        if (user_pref !== undefined) {
+            // 1. Marcar opción seleccionada para radio preferencia
+            if (user_pref[0].preferencia == 0) {
+                const precioRadio = document.getElementById('precio-radio');
+                precioRadio.checked = true;
+            } else if (user_pref[0].preferencia === 5) {
+                const ambosRadio = document.getElementById('ambos-radio');
+                ambosRadio.checked = true;
+            } else if (user_pref[0].preferencia === 10) {
+                const distanciaRadio = document.getElementById('distancia-radio');
+                distanciaRadio.checked = true;
+            }
+
+            // 2. Marcar el valor del radio en el slider
+            const slider = document.getElementById("maxRateSlider");
+            const output = document.getElementById("sliderValue");
+
+            // Asignar el valor de preferencia al input y al span
+            slider.value = user_pref[0].radio; // Asignar el valor al input
+            output.innerHTML = user_pref[0].radio; // Asignar el valor al span
+
+            // Actualizar el valor del span cuando se cambie el slider
+            slider.oninput = function () {
+                output.innerHTML = this.value;
+            };
+        }
+    }
+
     //INICIALIZAR BOTON CHEVRON_DOWN
-    function initializeChevronDown() {
+    async function initializeChevronDown() {
         const chevronDownButton = document.getElementById('chevron-down');
 
         chevronDownButton.addEventListener('click', function (event) {
@@ -894,9 +1195,18 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 // Añadir evento para el botón de preferencia
                 const preferenciaButton = document.getElementById('trigger-preferencia');
-                preferenciaButton.onclick = () => {
+                preferenciaButton.onclick = async () => {
+                    setPreferencias();
                     const modal = document.getElementById('modal-preferencia');
                     modal.style.display = 'flex';
+                };
+
+                // Añadir evento para el botón de perfil
+                const perfilButton = document.getElementById('trigger-profile');
+                perfilButton.onclick = () => {
+                    const userID = document.getElementById('user-id').textContent;
+                    setCookie("userID", userID, 10);
+                    window.location.href = 'profile';
                 };
 
                 // Añadir evento para el botón de politicas
@@ -904,11 +1214,18 @@ document.addEventListener('DOMContentLoaded', async () => {
                 politicaButton.onclick = () => {
                     window.location.href = '/politica'; // Redirigir a politica.html
                 };
+
+                // Añadir evento para el botón de salir
+                const logoutButton = document.getElementById('trigger-logout');
+                logoutButton.onclick = () => {
+                    //window.location.href = '/login'; // Redirigir a login.html
+                    logout();
+                };
             }
         });
     }
 
-    //RECUPERA PREFERENCIA DEL USUARIO
+    //ESTABLECE PREFERENCIA DEL USUARIO
     document.getElementById('user-pref').addEventListener('click', function () {
         // Selecciona el radio button que está marcado (checked)
         const selectedOption = document.querySelector('md-radio[tabindex="0"]');
@@ -919,17 +1236,23 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (selectedOption) {
             // Captura el valor o el id de la opción seleccionada
             const selectedPref = selectedOption.id;
+            let valueRadio = document.getElementById("sliderValue").textContent;
             let valuePref;
             switch (selectedPref) {
                 case 'precio-radio': valuePref = 0; break;
                 case 'distancia-radio': valuePref = 10; break;
                 case 'ambos-radio': valuePref = 5; break;
             }
-            console.log('Opción seleccionada:', selectedPref);
-            console.log('Valor preferencia: :', valuePref);
-            updatePref(valuePref);
+            //console.log('Opción seleccionada:', selectedPref);
+            //console.log('Valor preferencia: :', valuePref);
+            updatePref(valuePref, valueRadio);
         } else {
-            console.log('No hay ninguna opción seleccionada.');
+            //console.log('No hay ninguna opción seleccionada.');
+            var myToastEl = document.getElementById('warningToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `No hay ninguna opción seleccionada.`;
+            myToast.show();
         }
     });
 
@@ -968,7 +1291,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         localStorage.setItem('cookiesAccepted', 'false');
     });
 
-    //OBTIENE UBICACIONES DEL USUARIO
+    //OBTIENE PREFERENCIAS DEL USUARIO
     async function getUserPref() {
         const token = localStorage.getItem('token');
         try {
@@ -978,155 +1301,136 @@ document.addEventListener('DOMContentLoaded', async () => {
                     'Authorization': `Bearer ${token}`
                 }
             });
-            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-
             const user_pref = await response.json();
             return user_pref;
         } catch (error) {
             console.error('Error al obtener preferencia de usuario:', error);
+            var myToastEl = document.getElementById('warningToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Error al obtener preferencia de usuario: ${error}`;
+            myToast.show();
         }
     }
 
-    //ACTIVA CALCULO DE RUTA
-    async function addCalculateRouteListener() {
-        // Seleccionamos todos los botones "Calcular ruta"
-        const calculateRouteButtons = document.querySelectorAll('.calcule-rute');
+    async function calculateRute(event, button) {
+        event.preventDefault();
 
-        // Iteramos sobre cada botón y añadimos un listener de eventos
-        calculateRouteButtons.forEach(button => {
-            button.addEventListener('click', async (event) => {
-                event.preventDefault();
+        const modalRute = document.getElementById("modal-rute");        //Modal de carga de ruta
+        const cancelRute = document.getElementById("btn-cancel-rute");  //Botón de cancelación de ruta
+        const locationBox = document.getElementById('loc-selected');    //Ubicación de partida seleccionada
 
-                const modalRute = document.getElementById("modal-rute");
-                const cancelRute = document.getElementById("btn-cancel-rute");
-                const locationBox = document.getElementById('loc-selected');
+        if (locationBox != undefined) {
+            mostrarModal(modalRute);
+            const user_pref = await getUserPref();
+            const radio_max = document.getElementById('sliderValue').textContent;
+            console.log("RADIO_MAX_RUTA: ", radio_max );
 
-                if (locationBox != undefined) {
-                    mostrarModal(modalRute);
-                    const user_pref = await getUserPref();
+            // Crear un AbortController para poder cancelar el fetch si es necesario
+            const abortController = new AbortController();
+            observarBotonCancelar(modalRute, cancelRute, abortController);
 
-                    // Crear un AbortController para poder cancelar el fetch si es necesario
-                    const abortController = new AbortController();
-                    observarBotonCancelar(modalRute, cancelRute, abortController);
+            try {
+                // Obtener las coordenadas de la ubicación seleccionada
+                const coordsElement = locationBox.querySelector('.loc-coords');
+                const coordsArray = coordsElement.textContent.split(',').map(coord => coord.trim());
+                const locIDElement = locationBox.querySelector('.loc-id');
+                const locID = locIDElement.getAttribute('data-id');   //ID de la ubicacion a calcular ruta
+                const user_coords = {
+                    lat: parseFloat(coordsArray[0]), // Latitud
+                    lon: parseFloat(coordsArray[1])  // Longitud
+                };
 
-                    try {
-                        const direccion = locationBox.querySelector('.address').textContent;
-                        const user_coords = await geocodeAddress(direccion);
+                //Guardar punto de partida en almacenamiento de sesión
+                sessionStorage.setItem('user_coords', JSON.stringify(user_coords));
 
-                        //Guardar punto de partida en almacenamiento de sesión
-                        sessionStorage.setItem('user_coords', JSON.stringify(user_coords));
+                const listBox = button.closest('.list-box');
+                const listIDElement = listBox.querySelector('.list-id');
+                const listID = listIDElement.getAttribute('data-id');   //ID de la lista a calcular ruta
 
-                        const listBox = button.closest('.list-box');
-                        const listIdElement = listBox.querySelector('.list-id');
-                        const listId = listIdElement.getAttribute('data-id');
+                //SACAR DISPONIBILIDAD EN SUPERMERCADOS DE PRODUCTOS DE LA LISTA
+                const productosDisponibilidad = await fetchDisponibilidad(listID);
 
-                        //SACAR DISPONIBILIDAD EN SUPERMERCADOS DE PRODUCTOS DE LA LISTA
-                        const productosDisponibilidad = await fetchDisponibilidad(listId);
+                console.log("Productos disponibles:", productosDisponibilidad);
 
-                        // Validar que el JSON de productos sea válido
-                        let productDispList = productosDisponibilidad;
+                // Validar que el JSON de productos sea válido
+                let productDispList = productosDisponibilidad;
 
-                        console.log('Direccion (home.js)', direccion);
-                        console.log('Coordenadas usuario (home.js)', user_coords);
-                        console.log('Lista Disponibilidad (home.js)', productDispList);
-                        console.log('Preferencia usuario (home.js)', user_pref);
+                // Crear el payload a enviar
+                const payload = {
+                    locID,
+                    user_coords,
+                    listID,
+                    lista: productDispList,
+                    user_pref,
+                    radio_max
+                };
 
-                        // Crear el payload a enviar
-                        const payload = {
-                            user_coords,
-                            lista: productDispList,
-                            user_pref
-                        };
+                console.log("Payload enviado:", payload);
 
-                        const token = localStorage.getItem('token');
+                const token = localStorage.getItem('token');
 
-                        // Enviar los datos a la API (app.js)
-                        const response = await fetch('/calculeRute', {
-                            method: 'POST',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                'Authorization': `Bearer ${token}`
-                            },
-                            body: JSON.stringify(payload),
-                            signal: abortController.signal // Asociar el AbortController con la solicitud fetch
-                        });
+                // Enviar los datos a la API (app.js)
+                const response = await fetch('/calculeRute', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(payload),
+                    signal: abortController.signal // Asociar el AbortController con la solicitud fetch
+                });
 
-                        // Verificar que la respuesta sea exitosa
-                        if (!response.ok) {
-                            throw new Error(`Error: ${response.statusText}`);
-                        }
-
-                        // Obtener los datos de la respuesta
-                        const data = await response.json();
-
-                        // Guardar los datos en el sessionStorage
-                        sessionStorage.setItem('routeData', encodeURIComponent(JSON.stringify(data)));
-                        var JSONdata = JSON.stringify(data)
-
-                        console.log("Productos (home.js): ", JSONdata.result);
-
-                        // Redirigir a ruta.html
-                        window.location.href = 'ruta';
-                    } catch (error) {
-                        if (error.name === 'AbortError') {
-                            console.log('La solicitud fue cancelada.');
-                        } else {
-                            console.error('Error al enviar los datos a la API:', error);
-                            alert('Hubo un error al enviar los datos a la API.');
-                        }
-                    }
-                } else {
-                    alert("Primero debes elegir una ubicación de partida.")
-
+                // Verificar que la respuesta sea exitosa
+                if (!response.ok) {
+                    throw new Error(`Error: ${response.statusText}`);
                 }
-            });
-        });
+
+                // Obtener los datos de la respuesta
+                const data = await response.json();
+
+                // Guardar los datos en el sessionStorage
+                sessionStorage.setItem('routeData', encodeURIComponent(JSON.stringify(data)));
+                var JSONdata = JSON.stringify(data)
+
+                //console.log("Productos (home.js): ", JSONdata.result);
+
+                // Redirigir a ruta.html
+                window.location.href = 'ruta';
+            } catch (error) {
+                if (error.name === 'AbortError') {
+                    //console.log('La solicitud fue cancelada.');
+                } else {
+                    //console.error('Error al enviar los datos a la API:', error);
+                }
+            }
+        } else {
+            var myToastEl = document.getElementById('warningToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Primero debes elegir una ubicación de partida.`;
+            myToast.show();
+        }
     }
 
     // Función para gestionar la selección de una ubicación
     function selectLocationBox(event) {
+        //Capturar la ubicación seleccionada
         const selectedBox = event.currentTarget;
-
-        // Check if the page is in dark mode
-        const isDarkMode = document.body.classList.contains('dark-mode');
 
         // Buscar cualquier ubicación previamente seleccionada
         const previousSelectedBox = document.getElementById('loc-selected');
 
-        // Si hay una ubicación previamente seleccionada, restablecer su color de fondo
-        if (previousSelectedBox) {
-            if (isDarkMode) {
-                previousSelectedBox.style.backgroundColor = '#232327'; // Dark mode background
-                previousSelectedBox.style.color = '#F2F2F2';        // Dark mode text color
-                /*previousSelectedBox.classList.toggle('dark-mode');*/
-            } else {
-                previousSelectedBox.style.backgroundColor = '#FFFFFF'; // Light mode background
-                previousSelectedBox.style.color = '#000000';            // Light mode text color
-                /*previousSelectedBox.classList.toggle('dark-mode');*/
-            }
-            previousSelectedBox.removeAttribute('id'); // Remove the 'loc-selected' ID
-        }
-
-        // Establecer el color de fondo de la nueva ubicación seleccionada a verde
-        selectedBox.style.backgroundColor = '#01A447';
-        selectedBox.style.color = '#ffffff';
         // Añadir el ID 'loc-selected' a la nueva ubicación seleccionada
         selectedBox.setAttribute('id', 'loc-selected');
+
+        // Remove the 'loc-selected' ID
+        previousSelectedBox?.removeAttribute('id');
     }
 
     function addSelectLocationListener(box) {
         box.addEventListener('click', selectLocationBox);
     }
-
-    // Configuración del MutationObserver
-    const observer1 = new MutationObserver((mutationsList) => {
-        for (let mutation of mutationsList) {
-            if (mutation.type === 'childList') {
-                addCalculateRouteListener();
-                //addSubmitLocationListener();
-            }
-        }
-    });
 
     // Configuración del MutationObserver
     const observer2 = new MutationObserver((mutationsList) => {
@@ -1149,12 +1453,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
     // Configurar el observer para observar el cuerpo del documento
-    observer1.observe(document.body, { childList: true, subtree: true });
     observer2.observe(document.body, { childList: true, subtree: true });
 
-    document.addEventListener('DOMContentLoaded', addCalculateRouteListener);
-
-    async function updatePref(user_pref) {
+    //ACTUALIZA LA PREFERENCIA DEL USUARIO
+    async function updatePref(user_pref, max_radio) {
         const token = localStorage.getItem('token');
         try {
             const response = await fetch('/updateUserPref', {
@@ -1163,13 +1465,31 @@ document.addEventListener('DOMContentLoaded', async () => {
                     'Content-Type': 'application/json',
                     'Authorization': `Bearer ${token}`
                 },
-                body: JSON.stringify({ user_pref })
+                body: JSON.stringify({ user_pref, max_radio })
             });
-            if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+            if (response.ok) {
+                var myToastEl = document.getElementById('successToast')
+                var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+                var toastBody = myToastEl.querySelector('.toast-body');
+                toastBody.textContent = `Preferencias añadidas correctamente.`;
+                myToast.show();
+                //window.location.reload();
+            } else {
+                var myToastEl = document.getElementById('warningToast')
+                var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+                var toastBody = myToastEl.querySelector('.toast-body');
+                toastBody.textContent = `Ha ocurrido un error al procesar tu solicitud: ${data.message}`;
+                myToast.show();
+            }
 
             const data = await response.json();
         } catch (error) {
-            console.error('Error al obtener productos:', error);
+            var myToastEl = document.getElementById('warningToast')
+            var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+            var toastBody = myToastEl.querySelector('.toast-body');
+            toastBody.textContent = `Error al obtener productos: ${error}`;
+            myToast.show();
         }
     }
 
@@ -1187,55 +1507,20 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
     });
-
-    const toggleButton = document.getElementById('toggleButton');
-
-    //Cambia los estilos dark/light
-    toggleButton.addEventListener('click', function () {
-        const body = document.body;
-        const header = document.getElementById('header');
-        const locationBoxes = document.querySelectorAll('.location-box');
-        const listBoxes = document.querySelectorAll('.list-box');
-        const listHeaders = document.querySelectorAll('.list-header-left span');
-        const listTableThs = document.querySelectorAll('.list-table th');
-        const mdButtons = document.querySelectorAll('md-filled-button, md-outlined-button');
-        const modalsContent = document.querySelectorAll('.modal-content');
-        const inputs = document.querySelectorAll('input');
-
-        // Toggle between light-mode and dark-mode classes
-        body.classList.toggle('dark-mode');
-        header.classList.toggle('dark-mode');
-
-        listBoxes.forEach(function (box) {
-            box.classList.toggle('dark-mode');
-        });
-
-        locationBoxes.forEach(function (box) {
-            box.classList.toggle('dark-mode');
-        });
-
-        listHeaders.forEach(function (listHeader) {
-            listHeader.classList.toggle('dark-mode');
-        });
-
-        listTableThs.forEach(function (listTableTh) {
-            listTableTh.classList.toggle('dark-mode');
-        });
-
-        mdButtons.forEach(function (mdButton) {
-            mdButton.classList.toggle('dark-mode');
-        });
-
-        modalsContent.forEach(function (modal) {
-            modal.classList.toggle('dark-mode');
-        });
-
-        inputs.forEach(function (input) {
-            input.classList.toggle('dark-mode');
-        });
-
-    });
-
 });
 
+$(document).ready(function () {
+    $('#checkbox').change(function () {
+        // Obtener el tema actual
+        const currentTheme = $('#htmlPage').attr('data-bs-theme');
+        // Establecer el tema opuesto
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        $('#htmlPage').attr('data-bs-theme', newTheme);
 
+        if (newTheme == "dark") {
+            putDark();
+        } else if (newTheme == "light") {
+            putLight();
+        }
+    });
+});

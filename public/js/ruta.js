@@ -4,6 +4,7 @@
 export function generateTable(result) {
     // Recuperar el contenedor principal
     const container = document.getElementById("list-container");
+    container.setAttribute('data-bs-theme', 'light');
 
     //console.log("Result (generateTable): ", result);
     //console.log("Supermercados (generateTable): ", result.supermercados);
@@ -27,7 +28,9 @@ export function generateTable(result) {
         const headerRow = document.createElement('tr');
 
         const thNumber = document.createElement('th');
-        thNumber.textContent = 'Nº';
+        thNumber.className = 'product-number';
+        thNumber.textContent = 'ID';
+        thNumber.classList.add('hidden');
         headerRow.appendChild(thNumber);
 
         const thName = document.createElement('th');
@@ -37,10 +40,12 @@ export function generateTable(result) {
 
         const thPrice = document.createElement('th');
         thPrice.textContent = 'Precio';
+        thPrice.classList = 'text-center';
         headerRow.appendChild(thPrice);
 
         const thUnits = document.createElement('th');
         thUnits.textContent = 'Unidades';
+        thUnits.classList = 'text-center';
         headerRow.appendChild(thUnits);
 
         const thCheckbox = document.createElement('th');
@@ -58,6 +63,7 @@ export function generateTable(result) {
 
             const tdNumber = document.createElement('td');
             tdNumber.textContent = product.producto_id;
+            tdNumber.classList.add('hidden');
             row.appendChild(tdNumber);
 
             const tdName = document.createElement('td');
@@ -65,16 +71,26 @@ export function generateTable(result) {
             row.appendChild(tdName);
 
             const tdPrice = document.createElement('td');
+            tdPrice.classList.add('noWrap');
             tdPrice.textContent = product.precio.toFixed(2) + ' €';
+            tdPrice.classList = 'text-center';
             row.appendChild(tdPrice);
 
             const tdUnits = document.createElement('td');
             tdUnits.textContent = product.unidades;
+            tdUnits.classList = 'text-center';
             row.appendChild(tdUnits);
 
             const tdCheckbox = document.createElement('td');
             const checkbox = document.createElement('input');
             checkbox.type = 'checkbox';
+            checkbox.onclick = function () {
+                if (this.checked) {
+                    checkbox.parentElement.classList.add('checked');
+                } else {
+                    checkbox.parentElement.classList.remove('checked');
+                }
+            };
             tdCheckbox.appendChild(checkbox);
             row.appendChild(tdCheckbox);
 
@@ -93,7 +109,8 @@ export function generateTable(result) {
     const totalHeaderRow = document.createElement('tr');
 
     const thCost = document.createElement('th');
-    thCost.textContent = 'Coste total';
+    if (result.costo_total > 0) thCost.textContent = 'Coste total';
+    else thCost.textContent = 'No se han encontrado supermercados con productos.';
     totalHeaderRow.appendChild(thCost);
 
     totalThead.appendChild(totalHeaderRow);
@@ -104,7 +121,8 @@ export function generateTable(result) {
     const totalRow = document.createElement('tr');
 
     const tdCost = document.createElement('td');
-    tdCost.textContent = result.costo_total.toFixed(2) + ' €';
+    if (result.costo_total > 0) tdCost.textContent = result.costo_total.toFixed(2) + ' €';
+    else tdCost.textContent = 'Inténtelo de nuevo con otros productos o ubicaciones.';
     totalRow.appendChild(tdCost);
 
     totalTbody.appendChild(totalRow);
@@ -223,29 +241,71 @@ async function inicializarMapa(userCoords, supermercados) {
     });
 }
 
+function getCookie(nombre) {
+    const nombreCookie = nombre + "=";
+    const cookies = document.cookie.split(';');
+    for (let i = 0; i < cookies.length; i++) {
+        let cookie = cookies[i];
+        while (cookie.charAt(0) == ' ') {
+            cookie = cookie.substring(1);
+        }
+        if (cookie.indexOf(nombreCookie) == 0) {
+            return cookie.substring(nombreCookie.length, cookie.length);
+        }
+    }
+    return "";
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
+
+    var tema = getCookie("tema");
+    console.log("Tema: ", tema);
+
+    if (tema == "dark") {
+        document.getElementById('htmlPage').setAttribute('data-bs-theme', 'dark');
+        const listContainers = document.querySelectorAll("#list-container");
+        listContainers.forEach(listContainer => {
+            listContainer.setAttribute('data-bs-theme', 'dark');
+        });
+    } else if (tema == "light") {
+        document.getElementById('htmlPage').setAttribute('data-bs-theme', 'light');
+        const listContainers = document.querySelectorAll("#list-container");
+        listContainers.forEach(listContainer => {
+            listContainer.setAttribute('data-bs-theme', 'light');
+        });
+    }
 
     document.getElementById('go-back').addEventListener('click', function () {
         window.location.href = 'home';
     });
 
-    document.getElementById('user-name').textContent = await getUserName();
+    const userDetails = await getUserDetails();
+    if (userDetails) {
+        document.getElementById('user-name').textContent = userDetails.userName;
+        document.getElementById('user-id').textContent = userDetails.userId;
+    } else {
+        var myToastEl = document.getElementById('warningToast')
+        var myToast = bootstrap.Toast.getOrCreateInstance(myToastEl)
+        var toastBody = myToastEl.querySelector('.toast-body');
+        toastBody.textContent = `No se ha podido recuperar el usuario actual`;
+        myToast.show();
+    }
 
     //Obtiene el nombre del usuario
-    async function getUserName() {
+    async function getUserDetails() {
         const token = localStorage.getItem('token');
         try {
-            const response = await fetch('/getUserName', {
+            const response = await fetch('/getUserDetails', {
                 method: 'GET',
                 headers: {
                     'Authorization': `Bearer ${token}`
                 }
             });
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-
-            const userName = await response.json();
-            let userNameValue = userName[0].nombre;
-            return userNameValue;
+            const userDetails = await response.json();
+            let userId = userDetails.id;
+            let userName = userDetails.name[0].nombre;
+            return { userId: userId, userName: userName };
         } catch (error) {
             console.error('Error al obtener ubicaciones:', error);
         }

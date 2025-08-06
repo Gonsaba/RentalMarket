@@ -1,378 +1,299 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="light" id="htmlPage">
 
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style_login.css" />
 
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-    rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Toggle Plugin CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/css/bootstrap5-toggle.min.css" rel="stylesheet" />
+    <!-- Bootstrap DarkMode Plugin CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bs-darkmode@2.0.0/css/bs-darkmode.min.css" rel="stylesheet" />
 
-  <script src="https://esm.run/@material/web/all.js" type="module"></script>
-  <script src="js/login.js"></script>
-  <script>
-    /*document.addEventListener("DOMContentLoaded", function() {
-        document.getElementById("entrarButton").addEventListener("click", function() {
-            // Redireccionar al usuario a otra_pagina.html
-            window.location.href = "register.html";
-        });
-    });*/
-  </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="icon" href="/img/logo_icon.png" />
 
-  <title>Rental Market</title>
+    <title>Rental Market</title>
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            min-height: 100vh;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-wrapper {
+            display: flex;
+            min-height: 100vh;
+            align-items: stretch;
+            background: #f8f9fa;
+            position: relative;
+        }
+
+        .login-bg {
+            flex: 1 1 0;
+            background-image: url('../img/bg.png');
+            background-size: cover;
+            background-position: center center;
+            min-height: 350px;
+            border-radius: 0 0 0 20px;
+            /* Elimina width fijo, usa flex */
+            max-width: 50%;
+        }
+
+        .login-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 24px;
+            background: #fff;
+            min-width: 320px;
+            max-width: 480px; /* Limita el ancho máximo del formulario */
+            width: 100%;
+            margin: auto;
+            box-shadow: 0 4px 32px rgba(0, 0, 0, 0.07);
+            border-radius: 0 20px 20px 0;
+            flex-shrink: 0;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        .login-logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .login-logo img {
+            width: 56px;
+            height: 56px;
+        }
+
+        .login-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-subtitle {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            border-radius: 12px;
+            min-height: 48px;
+            font-size: 1rem;
+            width: 100%;
+        }
+
+        .input-group-text {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .actions-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-google {
+            background: #fff;
+            color: #444;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .btn-google svg {
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .register-row {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 1rem;
+        }
+
+        .register-row a {
+            color: #01A447;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #888;
+            margin-top: auto;
+            padding: 1rem 0 0.5rem 0;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 1200px) {
+            .login-content {
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .login-wrapper {
+                flex-direction: column;
+            }
+            .login-bg {
+                min-height: 180px;
+                border-radius: 0;
+                width: 100%;
+                max-width: 100%;
+            }
+            .login-content {
+                border-radius: 0 0 20px 20px;
+                max-width: 100vw;
+                padding: 24px 10px;
+                width: 100%;
+                box-shadow: 0 4px 32px rgba(0, 0, 0, 0.07);
+                min-width: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .login-content {
+                padding: 12px 4vw;
+                min-width: 0;
+                border-radius: 0 0 12px 12px;
+                box-shadow: none;
+                width: 100%;
+                max-width: 100vw;
+            }
+            .login-bg {
+                min-height: 100px;
+            }
+            .login-card {
+                padding: 0;
+            }
+            .login-logo img {
+                width: 44px;
+                height: 44px;
+            }
+            .login-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .login-bg {
+                display: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
-  <form id="loginForm">
-    <div class="SignUp" style="width: 2000px; height: 730px; position: relative; background: #FDFEFE">
-
-      <div class="Bg" alt="Un chico y una chica con mochilas observando un gran mapa"></div>
-      <div class="DonTHaveAnAccount"
-        style="left: 1030px; top: 650px; position: absolute; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
-        <div class="YaTienesUnaCuenta"
-          style="color: black; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 20px; letter-spacing: 0.25px; word-wrap: break-word">
-          ¿Aún no tienes cuenta?</div>
-        <div class="Button"
-          style="height: 40px; border-radius: 100px; overflow: hidden; flex-direction: column; justify-content: center; align-items: center; gap: 8px; display: inline-flex">
-          <div class="StateLayer"
-            style="align-self: stretch; flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; justify-content: center; align-items: center; gap: 8px; display: inline-flex">
-            <div class="LabelText"><a id="entrarButton"
-                style="text-align: center; color: #01A447; font-size: 14px; font-family: Poppins; font-weight: 600; line-height: 20px; letter-spacing: 0.10px; word-wrap: break-word; text-decoration: none;"
-                href="/register">Regístrate</a></div>
-          </div>
-        </div>
-      </div>
-      
-      <div class="Content"
-        style="left: 950px; top: 30px; position: absolute; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 30px; display: inline-flex">
-        <div id="title">
-          <img src="/img/logo.png" width="72" height="72"
-            alt="Logo de Rental Market que representa un carro de la compra y una carretera">
-            <p id="rentalmarket">Rental Market</p>
-        </div>
-        <div class="Title"
-          style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
-          <div class="Bienvenido"
-            style="width: 419px; color: #263238; font-size: 32px; font-family: Poppins; font-weight: 400; line-height: 40px; word-wrap: break-word">
-            ¡Bienvenido!</div>
-          <div class="IntroduceTuNombreYTuCorreoParaCrearLaCuenta"
-            style="width: 419px; color: #546E7A; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word">
-            Introduce tu nombre y tu correo para entrar a la cuenta.</div>
-        </div>
-        <div class="Actions"
-          style="width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 32px; display: flex">
-          <div class="Fields"
-            style="width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 4px; display: flex">
-            <div class="Fields"
-              style="width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 24px; display: flex">
-              <div class="TextField"
-                style="width: 100%; height: 56px; border-radius: 20px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-                <div class="TextField"
-                  style="align-self: stretch; height: 56px; border-radius: 20px; border: 1px #CFD8DC solid; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 10px; display: flex">
-                  <div class="StateLayer"
-                    style="align-self: stretch; flex: 1 1 0; padding-top: 4px; padding-bottom: 4px; padding-left: 16px; border-top-left-radius: 4px; border-top-right-radius: 4px; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-                    <div class="Content"
-                      style="flex: 1 1 0; height: 48px; padding-top: 4px; padding-bottom: 4px; flex-direction: column; justify-content: center; align-items: flex-start; display: inline-flex">
-                      <div class="LabelText"
-                        style="padding-left: 4px; padding-right: 4px; background: white; justify-content: flex-start; align-items: center; display: inline-flex">
-                        <div class="LabelText"
-                          style="color: #263238; font-size: 12px; font-family: Poppins; font-weight: 400; line-height: 16px; word-wrap: break-word">
-                          Email</div>
-                      </div>
-                      <div class="PlaceholderText"
-                        style="justify-content: flex-start; align-items: flex-start; gap: 10px; display: inline-flex">
-                        <input id="loginCorreo" class="Content" type="text" placeholder="tuemail@gmail.com"
-                          style="color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word; background: transparent; border: none;"
-                          required>
-                      </div>
+    <div class="login-wrapper">
+        <div class="login-bg" aria-hidden="true"></div>
+        <div class="login-content">
+            <form id="loginForm" class="login-card needs-validation" novalidate autocomplete="on">
+                <div class="login-logo">
+                    <img src="/img/logo.png" alt="Logo de Rental Market" />
+                    <span class="fs-4 fw-bold" id="rentalmarket">Rental Market</span>
+                </div>
+                <div class="login-title">¡Bienvenido!</div>
+                <div class="login-subtitle">
+                    Introduce tu correo y contraseña para entrar a la cuenta.
+                </div>
+                <div class="mb-3">
+                    <label for="loginCorreo" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="loginCorreo" name="loginCorreo"
+                        placeholder="tuemail@gmail.com" required aria-required="true" autocomplete="email" />
+                    <div class="invalid-feedback">
+                        Por favor, introduce un email válido.
                     </div>
-                  </div>
                 </div>
-              </div>
-              <div class="Frame3"
-                style="width: 100%; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 12px; display: flex">
-                <div class="TextField"
-                  style="width: 100%; height: 56px; border-radius: 20px; flex-direction: column; justify-content: flex-start; align-items: flex-start; display: flex">
-                  <div class="TextField"
-                    style="width: 100%; align-self: stretch; height: 56px; border-radius: 20px; border: 1px #CFD8DC solid; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 10px; display: flex">
-                    <div class="StateLayer"
-                      style="align-self: stretch; flex: 1 1 0; padding-top: 4px; padding-bottom: 4px; padding-left: 16px; border-top-left-radius: 4px; border-top-right-radius: 4px; justify-content: flex-start; align-items: flex-start; display: inline-flex">
-                      <div class="Content"
-                        style="flex: 1 1 0; height: 48px; padding-top: 4px; padding-bottom: 4px; flex-direction: column; justify-content: center; align-items: flex-start; display: inline-flex">
-                        <div class="LabelText"
-                          style="padding-left: 4px; padding-right: 4px; background: white; justify-content: flex-start; align-items: center; display: inline-flex">
-                          <div class="LabelText"
-                            style="color: #263238; font-size: 12px; font-family: Poppins; font-weight: 400; line-height: 16px; word-wrap: break-word">
-                            Contraseña </div>
-                        </div>
-                        <div class="PlaceholderText"
-                          style="width: 100%; justify-content: flex-start; align-items: flex-start; gap: 10px; display: inline-flex">
-                          <input id="loginContrasena" class="Content" type="password"
-                            placeholder="Escribe tu contraseña"
-                            style="color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word; background: transparent; border: none;" />
-                        </div>
-                      </div>
+                <div class="mb-2">
+                    <label for="loginContrasena" class="form-label">Contraseña</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control" id="loginContrasena" name="loginContrasena"
+                            placeholder="Escribe tu contraseña" required aria-required="true"
+                            autocomplete="current-password" />
+                        <button type="button" class="material-symbols-outlined input-group-text" id="icon-visibility"
+                            aria-label="Mostrar u ocultar contraseña">
+                            <span class="material-symbols-outlined">visibility</span>
+                        </button>
                     </div>
-                  </div>
+                    <div class="invalid-feedback">
+                        Por favor, introduce tu contraseña.
+                    </div>
                 </div>
-                <div class="contrasenaValidation"
-                  style="width: 100%;display: flex;color: #546E7A;font-size: 12px;font-family: Poppins;font-weight: 400;line-height: 20px;letter-spacing: 0.50px;flex-direction: row;flex-wrap: nowrap;justify-content: space-between;align-items: baseline;">
-                  <div style="display: flex; align-items: baseline; ">
-                    <input id="check" type="checkbox" class="check" style="margin-right:10px">
-                    <label for="check"><span class="icon"></span><a
-                        style="color: black; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 20px; letter-spacing: 0.25px; word-wrap: break-word">Recuérdame</a></label>
-                  </div>
-                  <p class="message"><a
-                      style="color: #01A447; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 20px; letter-spacing: 0.25px; word-wrap: break-word"
-                      href="#">He olvidado mi contraseña</a></p>
+                <div class="actions-row mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="check" />
+                        <label class="form-check-label" for="check">
+                            Recuérdame
+                        </label>
+                    </div>
+                    <a href="/recuperar-contrasena" class="link-success" style="font-size: 0.98rem;">He olvidado mi
+                        contraseña</a>
                 </div>
-                <style>
-                  :root {
-                    --md-filled-button-container-shape: 12px;
-                    --md-filled-button-label-text-font: Poppins;
-                    --md-sys-color-primary: #01A447;
-                    --md-sys-color-on-primary: #FFFFFF;
-                    --md-filled-button-icon-size: auto;
-                  }
-
-                  md-filled-button {
-                    width: 100%;
-                  }
-                </style>
-                <div class="button-container" style="width: 100%;">
-                  <div style="width: 100%;">
-                    <md-filled-button type="submit" class="primary-button">
-                      <!-- href="/home/gonzalo/Documentos/node_mariadb/public/home.html"-->
-                      Entrar
-                    </md-filled-button>
-                  </div>
-                  <div style="width: 100%;">
-                    <md-filled-button class="secondary-button">
-                      <svg viewBox="0 0 150 150">
-                        <?xml version="1.0" ?><svg id="Capa_1" style="enable-background:new 0 0 150 150;" version="1.1"
-                          viewBox="0 0 150 150" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"
-                          xmlns:xlink="http://www.w3.org/1999/xlink">
-                          <style type="text/css">
-                            .st0 {
-                              fill: #1A73E8;
-                            }
-
-                            .st1 {
-                              fill: #EA4335;
-                            }
-
-                            .st2 {
-                              fill: #4285F4;
-                            }
-
-                            .st3 {
-                              fill: #FBBC04;
-                            }
-
-                            .st4 {
-                              fill: #34A853;
-                            }
-
-                            .st5 {
-                              fill: #4CAF50;
-                            }
-
-                            .st6 {
-                              fill: #1E88E5;
-                            }
-
-                            .st7 {
-                              fill: #E53935;
-                            }
-
-                            .st8 {
-                              fill: #C62828;
-                            }
-
-                            .st9 {
-                              fill: #FBC02D;
-                            }
-
-                            .st10 {
-                              fill: #1565C0;
-                            }
-
-                            .st11 {
-                              fill: #2E7D32;
-                            }
-
-                            .st12 {
-                              fill: #F6B704;
-                            }
-
-                            .st13 {
-                              fill: #E54335;
-                            }
-
-                            .st14 {
-                              fill: #4280EF;
-                            }
-
-                            .st15 {
-                              fill: #34A353;
-                            }
-
-                            .st16 {
-                              clip-path: url(#SVGID_2_);
-                            }
-
-                            .st17 {
-                              fill: #188038;
-                            }
-
-                            .st18 {
-                              opacity: 0.2;
-                              fill: #FFFFFF;
-                              enable-background: new;
-                            }
-
-                            .st19 {
-                              opacity: 0.3;
-                              fill: #0D652D;
-                              enable-background: new;
-                            }
-
-                            .st20 {
-                              clip-path: url(#SVGID_4_);
-                            }
-
-                            .st21 {
-                              opacity: 0.3;
-                              fill: url(#_45_shadow_1_);
-                              enable-background: new;
-                            }
-
-                            .st22 {
-                              clip-path: url(#SVGID_6_);
-                            }
-
-                            .st23 {
-                              fill: #FA7B17;
-                            }
-
-                            .st24 {
-                              opacity: 0.3;
-                              fill: #174EA6;
-                              enable-background: new;
-                            }
-
-                            .st25 {
-                              opacity: 0.3;
-                              fill: #A50E0E;
-                              enable-background: new;
-                            }
-
-                            .st26 {
-                              opacity: 0.3;
-                              fill: #E37400;
-                              enable-background: new;
-                            }
-
-                            .st27 {
-                              fill: url(#Finish_mask_1_);
-                            }
-
-                            .st28 {
-                              fill: #FFFFFF;
-                            }
-
-                            .st29 {
-                              fill: #0C9D58;
-                            }
-
-                            .st30 {
-                              opacity: 0.2;
-                              fill: #004D40;
-                              enable-background: new;
-                            }
-
-                            .st31 {
-                              opacity: 0.2;
-                              fill: #3E2723;
-                              enable-background: new;
-                            }
-
-                            .st32 {
-                              fill: #FFC107;
-                            }
-
-                            .st33 {
-                              opacity: 0.2;
-                              fill: #1A237E;
-                              enable-background: new;
-                            }
-
-                            .st34 {
-                              opacity: 0.2;
-                            }
-
-                            .st35 {
-                              fill: #1A237E;
-                            }
-
-                            .st36 {
-                              fill: url(#SVGID_7_);
-                            }
-
-                            .st37 {
-                              fill: #FBBC05;
-                            }
-
-                            .st38 {
-                              clip-path: url(#SVGID_9_);
-                              fill: #E53935;
-                            }
-
-                            .st39 {
-                              clip-path: url(#SVGID_11_);
-                              fill: #FBC02D;
-                            }
-
-                            .st40 {
-                              clip-path: url(#SVGID_13_);
-                              fill: #E53935;
-                            }
-
-                            .st41 {
-                              clip-path: url(#SVGID_15_);
-                              fill: #FBC02D;
-                            }
-                          </style>
-                          <g>
-                            <path class="st14"
-                              d="M120,76.1c0-3.1-0.3-6.3-0.8-9.3H75.9v17.7h24.8c-1,5.7-4.3,10.7-9.2,13.9l14.8,11.5   C115,101.8,120,90,120,76.1L120,76.1z" />
-                            <path class="st15"
-                              d="M75.9,120.9c12.4,0,22.8-4.1,30.4-11.1L91.5,98.4c-4.1,2.8-9.4,4.4-15.6,4.4c-12,0-22.1-8.1-25.8-18.9   L34.9,95.6C42.7,111.1,58.5,120.9,75.9,120.9z" />
-                            <path class="st12"
-                              d="M50.1,83.8c-1.9-5.7-1.9-11.9,0-17.6L34.9,54.4c-6.5,13-6.5,28.3,0,41.2L50.1,83.8z" />
-                            <path class="st13"
-                              d="M75.9,47.3c6.5-0.1,12.9,2.4,17.6,6.9L106.6,41C98.3,33.2,87.3,29,75.9,29.1c-17.4,0-33.2,9.8-41,25.3   l15.2,11.8C53.8,55.3,63.9,47.3,75.9,47.3z" />
-                          </g>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success btn-lg fs-6 fw-bold"
+                        style="border-radius: 12px;">Entrar</button>
+                    <a href="/auth/google" class="btn btn-google fs-6 fw-bold" role="button"
+                        aria-label="Entrar con Google">
+                        <svg width="35" height="35" viewBox="0 0 150 150">
+                            <g>
+                                <path fill="#4285F4"
+                                    d="M120,76.1c0-3.1-0.3-6.3-0.8-9.3H75.9v17.7h24.8c-1,5.7-4.3,10.7-9.2,13.9l14.8,11.5C115,101.8,120,90,120,76.1L120,76.1z" />
+                                <path fill="#34A853"
+                                    d="M75.9,120.9c12.4,0,22.8-4.1,30.4-11.1L91.5,98.4c-4.1,2.8-9.4,4.4-15.6,4.4c-12,0-22.1-8.1-25.8-18.9L34.9,95.6C42.7,111.1,58.5,120.9,75.9,120.9z" />
+                                <path fill="#FBBC05"
+                                    d="M50.1,83.8c-1.9-5.7-1.9-11.9,0-17.6L34.9,54.4c-6.5,13-6.5,28.3,0,41.2L50.1,83.8z" />
+                                <path fill="#EA4335"
+                                    d="M75.9,47.3c6.5-0.1,12.9,2.4,17.6,6.9L106.6,41C98.3,33.2,87.3,29,75.9,29.1c-17.4,0-33.2,9.8-41,25.3l15.2,11.8C53.8,55.3,63.9,47.3,75.9,47.3z" />
+                            </g>
                         </svg>
-                      </svg>
-                      Entrar con Google
-                    </md-filled-button>
-                  </div>
+                        Entrar con Google
+                    </a>
                 </div>
-              </div>
-            </div>
-          </div>
+                <div class="register-row">
+                    ¿Aún no tienes cuenta?
+                    <a id="entrarButton" href="/register">Regístrate</a>
+                </div>
+            </form>
         </div>
-      </div>
     </div>
-  </form>
-  <footer>
-    <p>Copyright 2024</p>
-  </footer>
+    <footer>
+        &copy; 2025 Rental Market
+    </footer>
+    <script src="https://esm.run/@material/web/all.js" type="module"></script>
+    <script src="js/login.js"></script>
+    <script src="https://apis.google.com/js/platform.js" async defer></script>
 </body>
 
 </html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light" id="htmlPage">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/mapbox.css">
+
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Toggle Plugin CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/css/bootstrap5-toggle.min.css" rel="stylesheet">
+    <!-- Bootstrap DarkMmode Plugin CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bs-darkmode@2.0.0/css/bs-darkmode.min.css" rel="stylesheet">
+    <link rel="icon" href="/img/logo_icon.png">
+    <!-- MapBox -->
+    <script id="search-js" defer="" src="https://api.mapbox.com/search-js/v1.1.0/web.js"></script>
+    <!-- Material Design -->
+    <script src="https://esm.run/@material/web/all.js" type="module"></script>
+
+    <title>Rental Market</title>
+    <style>
+        :root {
+            --md-filled-button-container-shape: 16px;
+            --md-filled-button-label-text-font: Poppins;
+            --md-sys-color-primary: #01A447;
+            --md-sys-color-secundary: #02A046;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-outlined-button-container-shape: 12px;
+            --md-outlined-button-label-text-font: Poppins;
+            --md-filled-tonal-button-container-color: #b1ddc4;
+            --md-filled-tonal-button-label-text-font: Poppins;
+            --md-ref-typeface-plain: Poppins;
+        }
+
+        md-filled-button,
+        md-outlined-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            margin: 5px;
+            margin-top: auto;
+            align-self: flex-end;
+            --_outline-color: var(--md-sys-color-primary);
+        }
+
+        md-outlined-text-field {
+            border: 1px;
+            border-radius: 12px;
+        }
+    </style>
+
+</head>
+
+<body class="body-home">
+    <div class="header" id="header">
+        <!-- Logo a la izquierda -->
+        <div id="logo">
+            <img src="/img/logo.png" width="60" height="60"
+                alt="Logo de Rental Market que representa un carro de la compra y una carretera">
+        </div>
+
+        <!-- Contenedor central para el título -->
+        <div class="title-container">
+            <p class="title fs-1 fw-bold">Rental Market</p>
+        </div>
+
+        <!-- Toggle para cambiar tema -->
+        <div class="toggle" id="checkbox">
+            <input type="checkbox" checked data-toggle="toggle" data-style="ios" data-width="60" data-height="45"
+                data-onstyle="outline-success" data-offstyle="outline-secondary"
+                data-onlabel="<span class='material-symbols-outlined'>light_mode</span>"
+                data-offlabel="<span class='material-symbols-outlined'>dark_mode</span>" />
+        </div>
+
+        <!-- Perfil a la derecha -->
+        <div class="user-info">
+            <span hidden id="user-id"></span>
+            <span id="user-name"></span>
+            <img src="/img/user_avatar.png"
+                alt="Avatar de usuario que representa a un chico con gafas de skí verdes y una camiseta naranja">
+        </div>
+    </div>
+
+    <div class="head">
+        <span id="go-back" class="material-symbols-outlined" onclick="history.back()">chevron_left</span>
+        <h1 id="title-admin">Editar usuario</h1>
+    </div>
+
+    <div class="card-body">
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+            <button class="nav-link active" id="nav-userinfo-tab" data-bs-toggle="tab" data-bs-target="#nav-userinfo"
+                type="button" role="tab" aria-controls="nav-userinfo" aria-selected="true">
+                Datos de usuario
+            </button>
+            <button class="nav-link" id="nav-ubicaciones-tab" data-bs-toggle="tab" data-bs-target="#nav-ubicaciones"
+                type="button" role="tab" aria-controls="nav-ubicaciones" aria-selected="false">
+                Ubicaciones
+            </button>
+            <button class="nav-link" id="nav-listas-tab" data-bs-toggle="tab" data-bs-target="#nav-listas" type="button"
+                role="tab" aria-controls="nav-listas" aria-selected="false">
+                Listas
+            </button>
+        </div>
+
+        <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane fade show active" id="nav-userinfo" role="tabpanel" aria-labelledby="nav-userinfo-tab">
+                <div class="d-flex justify-content-between px-3">
+                    <div class="location-info popup-trigger" id="trigger-password">
+                        <span class="material-symbols-outlined mx-2">key</span>
+                        <span>Cambiar contraseña</span>
+                    </div>
+                </div>
+
+                <form id="edit-user-form">
+                    <div id="edit-user-form-fields">
+
+                    </div>
+                    <div class="form-buttons">
+                        <md-outlined-button type="button" class="btn-cancel" data-target="modal-edit-user"
+                            onclick="history.back()">Cancelar</md-outlined-button>
+                        <md-filled-button type="submit" class="btn-accept" id="edit-user"
+                            data-target="modal-edit-user">Aceptar</md-filled-button>
+                    </div>
+                </form>
+
+                <div class="modal" id="modal-password">
+                    <div class="modal-content">
+                        <h2 style="font-weight: bold;">Cambiar contraseña</h2>
+
+                        <form id="password-form" style="width: 100%">
+                            <div class="form-group">
+                                <label for="password" class="Title">Nueva contraseña</label>
+                                <input type="password" id="password" name="password" required minlength="6"
+                                    autocomplete="new-password">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword" class="Title">Confirmar contraseña</label>
+                                <input type="password" id="confirmPassword" name="confirmPassword" required
+                                    minlength="6" autocomplete="new-password">
+                            </div>
+                            <div class="form-buttons">
+                                <md-outlined-button type="button" class="btn-cancel"
+                                    data-target="modal-password">Cancelar</md-outlined-button>
+                                <md-filled-button type="submit" class="btn-accept" id="edit-password"
+                                    data-target="modal-password">Aceptar</md-filled-button>
+                            </div>
+                            <div class="message" id="message"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="nav-ubicaciones" role="tabpanel" aria-labelledby="nav-ubicaciones-tab">
+                <div class="emptylocs">
+                    <h4>Este usuario no tiene ubicaciones</h4>
+                </div>
+
+                <div class="location-info popup-trigger" id="trigger-location">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Añadir ubicación</span>
+                </div>
+
+                <!-- LISTA DE UBICACIONES-->
+                <div class="locations">
+
+                    <!-- UBICACIÓN 1-->
+                    <div class="location-box">
+                        <div class="location-header">
+                            <h3 class="loc-name">Nombre Ubicación 1</h3>
+                            <span class="material-symbols-outlined more-horiz"> more_horiz </span>
+                            <p class="loc-id" data-id="${locationId}"></p>
+                        </div>
+                        <p class="address">Dirección Ubicación 1</p>
+                    </div>
+
+                    <!-- POPUP OPCIONES -->
+                    <div class="popup" id="opt-loc">
+                        <div class="popup-content">
+                            <div class="boton-modal">
+                                <label class="popup-trigger" id="trigger-location-edit" data-popup="edit">
+                                    Editar<span class="material-symbols-outlined edit">edit</span>
+                                </label>
+                                <label class="popup-trigger" id="trigger-location-delete" data-popup="delete">
+                                    Borrar<span class="material-symbols-outlined delete">delete</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODAL CREAR UBICACION-->
+                    <div class="modal" id="modal-location">
+                        <div class="modal-content">
+                            <h2 id="modal-location-title" style="font-weight: bold;">Añadir ubicación</h2>
+
+                            <form id="address-form" class="mapbox flex flex--column" style="width: 100%">
+
+                                <!-- address-name -->
+                                <label class="txt-s txt-bold color-gray mb3">Nombre</label>
+                                <input class="input mb12" id="address-name" autocomplete="address-name"
+                                    name="address-name" />
+
+                                <!-- address-line1 with search icon -->
+                                <label class="txt-s txt-bold color-gray mb3">Dirección</label>
+                                <div class="relative color-gray">
+                                    <input class="input mb12" id="address-line1" autocomplete="address-line1"
+                                        name="address-line1" required="" />
+                                    <svg class="absolute" viewBox="0 0 18 18" xml:space="preserve" width="20"
+                                        height="20" fill="currentColor" style="top: 8px; right: 8px">
+                                        <path
+                                            d="M7.4 2.5c-2.7 0-4.9 2.2-4.9 4.9s2.2 4.9 4.9 4.9c1 0 1.8-.2 2.5-.8l3.7 3.7c.2.2.4.3.8.3.7 0 1.1-.4 1.1-1.1 0-.3-.1-.5-.3-.8L11.4 10c.4-.8.8-1.6.8-2.5.1-2.8-2.1-5-4.8-5zm0 1.6c1.8 0 3.2 1.4 3.2 3.2s-1.4 3.2-3.2 3.2-3.3-1.3-3.3-3.1 1.4-3.3 3.3-3.3z">
+                                        </path>
+                                    </svg>
+                                </div>
+
+                                <!-- minimap for visual confirmation-->
+                                <div id="minimap-container" class="none h180 wfull relative mt18 mb18"></div>
+
+                                <!-- continue button -->
+                                <div class="form-buttons">
+                                    <md-outlined-button type="button" class="btn-cancel"
+                                        data-target="modal-location">Cancelar</md-outlined-button>
+                                    <md-filled-button type="submit" class="btn-accept" id="submit-location"
+                                        data-target="modal-location">Añadir</md-filled-button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- OPCIÓN DELETE UBI -->
+                    <div class="modal" id="modal-location-delete">
+                        <div class="modal-content">
+                            <span class="material-symbols-outlined">delete</span>
+                            <h3>Borrar Ubicación</h3>
+                            <p>¿Estás seguro(a) de que deseas borrar la ubicación?</p>
+                            <p id="loc-id-delete" style="display: none;"></p>
+                            <div class="form-buttons">
+                                <md-outlined-button type="button" class="btn-cancel"
+                                    data-target="modal-location-delete">Cancelar</md-outlined-button>
+                                <md-filled-button type="submit" class="btn-accept" id="delete-location"
+                                    data-target="modal-location-delete">Borrar</md-filled-button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--NAV LISTAS-->
+            <div class="tab-pane fade" id="nav-listas" role="tabpanel" aria-labelledby="nav-listas-tab">
+                <div class="emptylists">
+                    <h4>Este usuario no tiene listas</h4>
+                </div>
+
+                <div class="list-info popup-trigger" id="trigger-list">
+                    <span class="material-symbols-outlined">add</span>
+                    <span>Añadir lista</span>
+                </div>
+
+                <!-- LISTA DE LISTAS -->
+                <div class="lists">
+
+                    <!-- LISTA 1 -->
+                    <div class="list-box">
+                        <div class="list-header">
+                            <div class="list-header-left">
+                                <h2 class="list-name">Lista 1</h2>
+                                <span class="item-count">4 artículos</span>
+                                <p class="list-id" data-id="${listId}"></p>
+                            </div>
+                            <div class="list-header-right">
+                                <span class="material-symbols-outlined more-horiz"> more_horiz </span>
+                                <span
+                                    class="material-symbols-outlined chevron hidden popup-trigger">chevron_right</span>
+                            </div>
+                        </div>
+                        <table class="list-table">
+                            <thead>
+                                <tr>
+                                    <th style="display: none;">ID</th>
+                                    <th>Nombre</th>
+                                    <th>Formato</th>
+                                    <th>Unidades</th>
+                                    <th>Peso / Volumen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="display: none;">Dato 1</td>
+                                    <td>Dato 2</td>
+                                    <td>Dato 3</td>
+                                    <td>Dato 4</td>
+                                    <td>Dato 5</td>
+                                    <td><span class="material-symbols-outlined">close</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <md-filled-button type="submit">
+                            Calcular ruta
+                        </md-filled-button>
+                    </div>
+
+                    <!-- POPUP OPCIONES -->
+                    <div class="popup" id="opt-list">
+                        <div class="popup-content">
+                            <div class="boton-modal">
+                                <!--<label class="popup-trigger" id="trigger-list-share" data-popup="share">Compartir<span
+                                class="material-symbols-outlined edit">share</span></label>-->
+                                <label class="popup-trigger" id="trigger-list-edit" data-popup="edit">
+                                    Editar<span class="material-symbols-outlined edit">edit</span>
+                                </label>
+                                <label class="popup-trigger" id="trigger-list-delete" data-popup="delete">
+                                    Eliminar<span class="material-symbols-outlined edit">delete</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- MODAL CREAR LISTA-->
+                    <div class="modal" id="modal-list">
+                        <div class="modal-content">
+                            <h2 style="font-weight: bold;">Añadir lista</h2>
+                            <!-- <md-filled-tonal-button id="add-product-btn" class="btn-add">+ Añadir producto</md-filled-tonal-button> -->
+                            <form id="product-list-form">
+                                <div class="list-header-left">
+                                    <h3>
+                                        <input type="text" id="nombreList" name="nombreList"
+                                            placeholder="Nombre para tu lista" required>
+                                    </h3>
+                                    <div class="articulos">
+                                        <h3><span id="totalList" class="item-count"></span></h3>
+                                        <h3 class="texto">artículos</h3>
+                                    </div>
+                                </div>
+                                <table id="product-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="nombre">Nombre</th>
+                                            <th class="unidades">Unidades</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="product-row">
+                                            <td class="nombre">
+                                                <input type="text" class="autocomplete" name="name"
+                                                    list="product-suggestions">
+                                                <datalist id="product-suggestions"></datalist>
+                                            </td>
+                                            <td class="unidades">
+                                                <input type="number" name="units" min="1" value="1">
+                                            </td>
+                                            <td class="close">
+                                                <span class="material-symbols-outlined">close</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="list-info btn-add" id="add-product-btn">
+                                    <span class="material-symbols-outlined">add</span>
+                                    <span>Añadir producto</span>
+                                </div>
+                                <div class="form-buttons">
+                                    <md-outlined-button type="button" class="btn-cancel"
+                                        data-target="modal-list">Cancelar</md-outlined-button>
+                                    <md-filled-button type="submit" class="btn-accept" id="submit-list"
+                                        data-target="modal-list">Aceptar</md-filled-button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- OPCIÓN EDIT LISTA -->
+                    <div class="modal" id="modal-list-edit">
+                        <div class="modal-content">
+                            <span class="material-symbols-outlined">edit</span>
+                            <h3>Editar Lista</h3>
+                            <!--<label for="edit-name-list">Nombre:</label>-->
+                            <input type="text" id="edit-name-list" name="edit-name-list">
+                            <label for="edit-id-list" style="display: none;">ID:</label>
+                            <input type="text" id="edit-id-list" style="display: none;" name="edit-id-list">
+                            <table class="list-table" id="edit-product-table">
+                                <thead>
+                                    <tr>
+                                        <th style="display: none;">ID</th>
+                                        <th class="nombre">Nombre</th>
+                                        <th style="display: none;">Marca</th>
+                                        <th style="display: none;">Detalles</th>
+                                        <th class="unidades">Unidades</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Las filas de productos se insertarán aquí  -->
+                                </tbody>
+                            </table>
+                            <p id="list-id-edit" style="display: none;"></p>
+                            <div class="list-info btn-add" id="edit-add-product-btn">
+                                <span class="material-symbols-outlined">add</span>
+                                <span>Añadir producto</span>
+                            </div>
+                            <div class="form-buttons">
+                                <md-outlined-button type="button" class="btn-cancel"
+                                    data-target="modal-list-edit">Cancelar</md-outlined-button>
+                                <md-filled-button type="submit" class="btn-accept" id="edit-list"
+                                    data-target="modal-list-edit">Aceptar</md-filled-button>
+                            </div>
+                        </div>
+                        <label for="btn-edit" class="cerrar-modal"></label>
+                    </div>
+
+                    <!-- OPCIÓN DELETE LISTA -->
+                    <div class="modal" id="modal-list-delete">
+                        <div class="modal-content">
+                            <span class="material-symbols-outlined">delete</span>
+                            <h3>Borrar Lista</h3>
+                            <p>¿Estás seguro(a) de que deseas borrar la lista?</p>
+                            <p id="list-id-delete" style="display: none;"></p>
+                            <div class="form-buttons">
+                                <md-outlined-button type="button" class="btn-cancel"
+                                    data-target="modal-list-delete">Cancelar</md-outlined-button>
+                                <md-filled-button type="submit" class="btn-accept" id="delete-list"
+                                    data-target="modal-list-delete">Aceptar</md-filled-button>
+                            </div>
+                        </div>
+                        <label for="btn-delete" class="cerrar-modal"></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="successToast" class="toast align-items-center text-white bg-primary border-0" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <span class="material-symbols-outlined">check_small</span>
+                <div class="toast-body">
+
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+        <div id="warningToast" class="toast align-items-center text-white bg-primary border-0" role="alert"
+            aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <span class="material-symbols-outlined">warning</span>
+                <div class="toast-body">
+
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="js/script.js"></script>
+    <script type="module" src="js/admin-user.js"></script>
+
+</body>
+
+</html>

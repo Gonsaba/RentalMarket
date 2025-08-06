@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light" id="htmlPage">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="bootstrap/css/bootstrap.min.css" type="text/css" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+          rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Toggle Plugin CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/css/bootstrap5-toggle.min.css" rel="stylesheet">
+    <!-- Bootstrap DarkMmode Plugin CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bs-darkmode@2.0.0/css/bs-darkmode.min.css" rel="stylesheet">
+    <link rel="icon" href="/img/logo_icon.png">
+
+    <script src="https://esm.run/@material/web/all.js" type="module"></script>
+
+    <title>Rental Market</title>
+    <style>
+        :root {
+            --md-filled-button-container-shape: 16px;
+            --md-filled-button-label-text-font: Poppins;
+            --md-sys-color-primary: #01A447;
+            --md-sys-color-secundary: #02A046;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-outlined-button-container-shape: 12px;
+            --md-outlined-button-label-text-font: Poppins;
+            --md-filled-tonal-button-container-color: #b1ddc4;
+            --md-filled-tonal-button-label-text-font: Poppins;
+            --md-ref-typeface-plain: Poppins;
+        }
+
+        md-filled-button,
+        md-outlined-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            margin: 5px;
+            margin-top: auto;
+            align-self: flex-end;
+            --_outline-color: var(--md-sys-color-primary);
+        }
+
+        md-outlined-text-field {
+            border: 1px;
+            border-radius: 12px;
+        }
+    </style>
+
+</head>
+
+<body class="body-home">
+    <div class="header" id="header">
+        <!-- Logo a la izquierda -->
+        <div id="logo">
+            <img src="/img/logo.png" width="60" height="60"
+                alt="Logo de Rental Market que representa un carro de la compra y una carretera">
+        </div>
+
+        <!-- Contenedor central para el título -->
+        <div class="title-container">
+            <p class="title fs-1 fw-bold">Rental Market</p>
+        </div>
+
+        <!-- Toggle para cambiar tema -->
+        <div class="toggle" id="checkbox">
+            <input type="checkbox" checked data-toggle="toggle" data-style="ios" data-width="60" data-height="45"
+                data-onstyle="outline-success" data-offstyle="outline-secondary"
+                data-onlabel="<span class='material-symbols-outlined'>light_mode</span>"
+                data-offlabel="<span class='material-symbols-outlined'>dark_mode</span>" />
+        </div>
+
+        <!-- Perfil a la derecha -->
+        <div class="user-info">
+            <span id="user-name"></span>
+            <span hidden id="user-id"></span>
+            <img src="/img/user_avatar.png"
+                alt="Avatar de usuario que representa a un chico con gafas de skí verdes y una camiseta naranja">
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+            <button class="nav-link active" id="nav-users-tab" data-bs-toggle="tab" data-bs-target="#nav-users"
+                type="button" role="tab" aria-controls="nav-users" aria-selected="true">Usuarios</button>
+            <button class="nav-link" id="nav-products-tab" data-bs-toggle="tab" data-bs-target="#nav-products"
+                type="button" role="tab" aria-controls="nav-products" aria-selected="false">Productos</button>
+        </div>
+
+        <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane fade show active" id="nav-users" role="tabpanel" aria-labelledby="nav-users-tab">
+                <h1 id="title-admin-users">Panel de control de usuarios</h1>
+
+                <input type="text" id="searchInputUsers" onkeyup="searchTermUsers()" placeholder="Buscar usuario...">
+
+                <div id="users-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Preferencia</th>
+                                <th>Rol</th>
+                                <th>Activo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="tab-pane fade" id="nav-products" role="tabpanel" aria-labelledby="nav-products-tab">
+                <h1 id="title-admin-products">Panel de control de productos</h1>
+
+                <input type="text" id="searchInputProducts" onkeyup="searchTermProducts()" placeholder="Buscar producto..." >
+
+                <div id="products-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Marca</th>
+                                <th>Cantidad</th>
+                                <th>Unidad de medida</th>
+                                <th>Detalles</th>
+                                <th>Activo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>    
+    <script type="module" src="js/admin.js"></script>
+
+</body>
+
+</html>

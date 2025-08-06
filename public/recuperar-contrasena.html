@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light" id="htmlPage">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Recuperar Contraseña</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,500,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="/img/logo_icon.png">
+     <!-- Material Design -->
+    <script src="https://esm.run/@material/web/all.js" type="module"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 60px auto;
+            background: #fff;
+            border-radius: 22px !important;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+            padding: 32px 24px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            /*color: #01A447;*/
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 24px;
+            line-height: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #222;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 16px;
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            width: 100%;
+            /*background: #01A447;*/
+            /*color: #fff;*/
+            border: none;
+            border-radius: 16px;
+            padding: 12px 0;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            /*background: #018a3a;*/
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #01A447;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .message {
+            color: #01A447;
+            font-size: 14px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        :root {
+            --md-filled-button-container-shape: 16px;
+            --md-filled-button-label-text-font: Poppins;
+            --md-sys-color-primary: #01A447;
+            /*--md-sys-color-secundary: #02A046;*/
+            /*--md-sys-color-on-primary: #FFFFFF;*/
+            --md-outlined-button-container-shape: 12px;
+            --md-outlined-button-label-text-font: Poppins;
+            /*--md-filled-tonal-button-container-color: #b1ddc4;*/
+            --md-filled-tonal-button-label-text-font: Poppins;
+            --md-ref-typeface-plain: Poppins;
+        }
+
+        md-filled-button,
+        md-outlined-button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 15px;
+            margin: 5px;
+            margin-top: auto;
+            align-self: flex-end;
+            /*--_outline-color: var(--md-sys-color-primary);*/
+        }
+
+        md-outlined-text-field {
+            border: 1px;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body id="body-contrasena">
+    <div class="container mt-5 p-4 rounded shadow">
+        <div class="h4 fw-bold text-success mb-3">¿Olvidaste tu contraseña?</div>
+        <div class="mb-2">Ingresa tu correo electrónico y te enviaremos instrucciones para restablecer tu contraseña.
+        </div>
+        <form id="recuperarForm" class="mt-4">
+            <div class="mb-3">
+                <label for="correo" class="form-label Title">Correo electrónico</label>
+                <input type="email" id="correo" name="correo" required class="form-control"
+                    placeholder="ejemplo@correo.com">
+            </div>
+            <md-filled-button type="submit" class="btn-accept btn btn-primary w-100 m-0">Enviar</md-filled-button>
+        </form>
+        <a href="login" class="d-block text-center mt-3 text-success">Volver al inicio de sesión</a>
+        <div id="mensaje" class="text-success mt-3 text-center" style="display:none;"></div>
+    </div>
+    <script>
+        // ESTABLECE EL VALOR DE UNA COOKIE
+        function setCookie(nombre, valor, dias) {
+            const fecha = new Date();
+            fecha.setTime(fecha.getTime() + (dias * 24 * 60 * 60 * 1000));
+            const expires = "expires=" + fecha.toUTCString();
+            document.cookie = nombre + "=" + valor + ";" + expires + ";path=/";
+        }
+
+        // RECUPERA EL VALOR DE UNA COOKIE
+        function getCookie(nombre) {
+            const nombreCookie = nombre + "=";
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                let cookie = cookies[i];
+                while (cookie.charAt(0) == ' ') {
+                    cookie = cookie.substring(1);
+                }
+                if (cookie.indexOf(nombreCookie) == 0) {
+                    return cookie.substring(nombreCookie.length, cookie.length);
+                }
+            }
+            return "";
+        }
+
+        // ESTABLECE EL TEMA OSCURO
+        function putDark() {
+            const listBoxes = document.querySelectorAll(".list-box");
+            const locationBoxes = document.querySelectorAll(".location-box");
+            document.getElementById('htmlPage').setAttribute('data-bs-theme', 'dark');
+
+            // Recorrer cada elemento y establecer el atributo "data-bs-theme" a "dark"
+            listBoxes.forEach(listBox => {
+                listBox.setAttribute('data-bs-theme', 'dark');
+            });
+            locationBoxes.forEach(locationBox => {
+                locationBox.setAttribute('data-bs-theme', 'dark');
+            });
+
+            //Establecer cookie para las demás páginas
+            setCookie("tema", "dark", 10);
+        }
+
+        // ESTABLECE EL TEMA CLARO
+        function putLight() {
+            const listBoxes = document.querySelectorAll(".list-box");
+            const locationBoxes = document.querySelectorAll(".location-box");
+            document.getElementById('htmlPage').setAttribute('data-bs-theme', 'light');
+
+            // Recorrer cada elemento y establecer el atributo "data-bs-theme" a "dark"
+            listBoxes.forEach(listBox => {
+                listBox.setAttribute('data-bs-theme', 'light');
+            });
+            locationBoxes.forEach(locationBox => {
+                locationBox.setAttribute('data-bs-theme', 'light');
+            });
+
+            //Establecer cookie para las demás páginas
+            setCookie("tema", "light", 10);
+        }
+
+        function applyTheme() {
+            const tema = getCookie("tema");
+            console.log("Tema: ", tema);
+            if (tema === "dark") {
+                putDark();
+            } else {
+                putLight();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            applyTheme();
+
+            document.getElementById('recuperarForm').addEventListener('submit', async function (e) {
+                e.preventDefault();
+                console.log("Recuperar Listener");
+                const correo = document.getElementById('correo').value;
+                console.log("Correo: ", correo);
+
+                const response = await fetch('/recuperar-contrasena', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ correo })
+                });
+                const data = await response.json();
+
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                // Simulación de respuesta exitosa:
+                document.getElementById('mensaje').style.display = 'block';
+                document.getElementById('mensaje').textContent = 'Si el correo está registrado, recibirás un mensaje con instrucciones para restablecer tu contraseña.';
+            });
+        });
+    </script>
+</body>

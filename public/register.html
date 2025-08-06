@@ -1,56 +1,49 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-bs-theme="light" id="htmlPage">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style_login.css" />
 
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
-  <script src="https://esm.run/@material/web/all.js" type="module"></script>
-  <script src="js/register.js"></script>
-  <title>Rental Market</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Toggle Plugin CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap5-toggle@5.1.1/css/bootstrap5-toggle.min.css" rel="stylesheet">
+    <!-- Bootstrap DarkMmode Plugin CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bs-darkmode@2.0.0/css/bs-darkmode.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="icon" href="/img/logo_icon.png">
+    <script src="https://esm.run/@material/web/all.js" type="module"></script>
+    <script src="js/register.js"></script>
+    <title>Rental Market</title>
 </head>
 
-<body>
-  <form id="registerForm"> <!-- action="verify_email.html" -->
-    <div class="SignUp" style="width: 2000px; height: 730px; position: relative; background: #FDFEFE">
+<body class="body-register">
+  <form id="registerForm">
+    <div class="SignUp" style="width: 2000px; height: 730px; position: relative;">
       <div class="Bg" alt="Un chico y una chica con mochilas observando un gran mapa"></div>
-      <div class="DonTHaveAnAccount"
-        style="left: 1030px; top: 700px; position: absolute; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
-        <div class="YaTienesUnaCuenta"
-          style="color: black; font-size: 14px; font-family: Poppins; font-weight: 400; line-height: 20px; letter-spacing: 0.25px; word-wrap: break-word">
-          ¿Ya tienes cuenta?</div>
-        <div class="Button"
-          style="height: 40px; border-radius: 100px; overflow: hidden; flex-direction: column; justify-content: center; align-items: center; gap: 8px; display: inline-flex">
-          <div class="StateLayer"
-            style="align-self: stretch; flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; justify-content: center; align-items: center; gap: 8px; display: inline-flex">
-            <div class="LabelText"><a id="entrarButton"
-                style="text-align: center; color: #01A447; font-size: 14px; font-family: Poppins; font-weight: 600; line-height: 20px; letter-spacing: 0.10px; word-wrap: break-word; text-decoration: none;"
-                href="/login">Entrar</a></div>
-          </div>
-        </div>
-      </div>
       <div class="Content"
         style="left: 950px; top: 15px; position: absolute; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 10px; display: inline-flex">
         <div id="title">
           <img src="/img/logo.png" width="72" height="72"
             alt="Logo de Rental Market que representa un carro de la compra y una carretera">
-            <p id="rentalmarket">Rental Market</p>
+          <p id="rentalmarket">Rental Market</p>
         </div>
-        <div class="Title"
+        <div
           style="flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 16px; display: flex">
-          <div class="Bienvenido"
-            style="width: 419px; color: #263238; font-size: 32px; font-family: Poppins; font-weight: 400; line-height: 40px; word-wrap: break-word">
+          <div class="Title"
+            style="width: 419px; font-size: 32px; font-family: Poppins; font-weight: 400; line-height: 40px; word-wrap: break-word">
             ¡Bienvenido!</div>
-          <div class="IntroduceTuNombreYTuCorreoParaCrearLaCuenta"
-            style="width: 419px; color: #546E7A; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word">
+          <div class="Subtitle"
+            style="width: 419px; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word">
             Introduce tu nombre y tu correo para crear la cuenta</div>
         </div>
         <div class="Actions"
@@ -68,15 +61,15 @@
                     <div class="Content"
                       style="flex: 1 1 0; height: 48px; padding-top: 4px; padding-bottom: 4px; flex-direction: column; justify-content: center; align-items: flex-start; display: inline-flex">
                       <div class="LabelText"
-                        style="padding-left: 4px; padding-right: 4px; background: white; justify-content: flex-start; align-items: center; display: inline-flex">
-                        <div class="LabelText"
-                          style="color: #263238; font-size: 12px; font-family: Poppins; font-weight: 400; line-height: 16px; word-wrap: break-word">
+                        style="padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; display: inline-flex">
+                        <div class="Title"
+                          style="font-size: 12px; font-family: Poppins; font-weight: 400; line-height: 16px; word-wrap: break-word">
                           Nombre de usuario</div>
                       </div>
                       <div class="PlaceholderText"
-                        style="justify-content: flex-start; align-items: flex-start; gap: 10px; display: inline-flex">
-                        <input id="nombre-usuario" class="Content" type="text" placeholder="gonzalo96"
-                          style="color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word; background: transparent; border: none;">
+                        style="width: 100%; justify-content: flex-start; align-items: flex-start; gap: 10px; display: inline-flex">
+                        <input id="nombre-usuario" class="Content" type="text" placeholder="Escribe tu nickname"
+                          style="flex: 1; width: 100%; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word; background: transparent; border: none;">
                       </div>
                     </div>
                   </div>
@@ -91,15 +84,15 @@
                     <div class="Content"
                       style="flex: 1 1 0; height: 48px; padding-top: 4px; padding-bottom: 4px; flex-direction: column; justify-content: center; align-items: flex-start; display: inline-flex">
                       <div class="LabelText"
-                        style="padding-left: 4px; padding-right: 4px; background: white; justify-content: flex-start; align-items: center; display: inline-flex">
-                        <label for="email" class="LabelText"
-                          style="color: #263238; font-size: 12px; font-family: Poppins; font-weight: 400; line-height: 16px; word-wrap: break-word">Email</label>
+                        style="padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; display: inline-flex">
+                        <label for="email" class="Title"
+                          style="font-size: 12px; font-family: Poppins; font-weight: 400; line-height: 16px; word-wrap: break-word">Email</label>
                       </div>
                       <div class="PlaceholderText"
-                        style="justify-content: flex-start; align-items: flex-start; gap: 10px; display: inline-flex">
+                        style="width: 100%; justify-content: flex-start; align-items: flex-start; gap: 10px; display: inline-flex">
                         <input id="email" name="email" type="email"
-                          onchange="localStorage.setItem('email', this.value);" placeholder="tuemail@gmail.com"
-                          style="color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word; background: transparent; border: none;">
+                          onchange="localStorage.setItem('email', this.value);" placeholder="Escribe tu email"
+                          style="flex: 1; width: 100%; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word; background: transparent; border: none;">
                       </div>
                     </div>
                   </div>
@@ -116,23 +109,23 @@
                       <div class="Content"
                         style="flex: 1 1 0; height: 48px; padding-top: 4px; padding-bottom: 4px; flex-direction: column; justify-content: center; align-items: stretch; display: inline-flex">
                         <div class="LabelText"
-                          style="padding-left: 4px; padding-right: 4px; background: white; justify-content: flex-start; align-items: center; display: inline-flex">
-                          <div class="LabelText"
-                            style="color: #263238; font-size: 12px; font-family: Poppins; font-weight: 400; line-height: 16px; word-wrap: break-word">
+                          style="padding-left: 4px; padding-right: 4px; justify-content: flex-start; align-items: center; display: inline-flex">
+                          <div class="Title"
+                            style="font-size: 12px; font-family: Poppins; font-weight: 400; line-height: 16px; word-wrap: break-word">
                             Contraseña </div>
                         </div>
                         <div class="PlaceholderText"
-                          style="justify-content: flex-start; align-items: flex-start; gap: 10px; display: inline-flex">
+                        style="width: 100%; align-items: stretch; gap: 10px; display: flex;">
                           <input id="contrasena" class="Content" type="password" placeholder="Escribe tu contraseña"
-                            style="color: black; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word; background: transparent; border: none;">
-                          <span class="material-symbols-outlined" style="margin-left: 38%;"> visibility </span>
+                            style="flex: 1; width: 100%; font-size: 16px; font-family: Poppins; font-weight: 400; line-height: 24px; letter-spacing: 0.50px; word-wrap: break-word; background: transparent; border: none;">
+                          <span id="icon-visibility" class="material-symbols-outlined" style="margin-inline: 5%; line-height: 0;"> visibility </span>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
                 <div class="contrasenaValidation"
-                  style="width: 419px; color: #546E7A; font-size: 12px; font-family: Poppins; font-weight: 400; line-height: 20px; letter-spacing: 0.50px; word-wrap: break-word">
+                  style="width: 419px; font-size: 12px; font-family: Poppins; font-weight: 400; line-height: 20px; letter-spacing: 0.50px; word-wrap: break-word">
                   <ul>
                     <li>Al menos 8 caracteres</li>
                     <li>Al menos una mayúscula</li>
@@ -162,12 +155,24 @@
             </div>
           </div>
         </div>
+        <div
+        style="padding-top: 10px; margin: 0 auto; justify-content: flex-start; align-items: center; gap: 8px; display: inline-flex">
+        <div class="YaTienesUnaCuenta"
+          style="font-size: 17px; font-family: Poppins; font-weight: 400; line-height: 20px; letter-spacing: 0.25px; word-wrap: break-word">
+          ¿Ya tienes cuenta?</div>
+        <div class="Button"
+          style="height: 40px; border-radius: 100px; overflow: hidden; flex-direction: column; justify-content: center; align-items: center; gap: 8px; display: inline-flex">
+          <div class="StateLayer"
+            style="align-self: stretch; flex: 1 1 0; padding-left: 12px; padding-right: 12px; padding-top: 10px; padding-bottom: 10px; justify-content: center; align-items: center; gap: 8px; display: inline-flex">
+            <div class="LabelText"><a id="entrarButton"
+                style="text-align: center; color: #01A447; font-size: 17px; font-family: Poppins; font-weight: 600; line-height: 20px; letter-spacing: 0.10px; word-wrap: break-word; text-decoration: none;"
+                href="/login">Entrar</a></div>
+          </div>
+        </div>
+      </div>
       </div>
     </div>
   </form>
-  <footer>
-    <p>Copyright 2024</p>
-  </footer>
 </body>
 
 </html>

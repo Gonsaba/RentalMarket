@@ -7,7 +7,7 @@ from itertools import combinations
 def calcular_distancia(coord1, coord2):
     return geodesic(coord1, coord2).kilometers
 
-def EsFactible(supermercado, user_coords, radio_max=5):
+def EsFactible(supermercado, user_coords, radio_max):
     supermercado_coords = (supermercado['lat'], supermercado['lon'])
     distancia = calcular_distancia(supermercado_coords, (user_coords['lat'], user_coords['lon']))
     #print(f"Distancia a {supermercado['name']}: {distancia} km", file=sys.stderr)
@@ -49,7 +49,7 @@ def Seleccionar_Mejor_Supermercado(supermercados_prod, Conjunto_Sups, User_Pref)
     #print(f"Mejor supermercado seleccionado: {mejor_supermercado}", file=sys.stderr)
     return mejor_supermercado
 
-def Algoritmo_Voraz(Conjunto_Entrada_Prods, Conjunto_Entrada_Sups, User_Coords, User_Pref):
+def Algoritmo_Voraz(Conjunto_Entrada_Prods, Conjunto_Entrada_Sups, User_Coords, User_Pref, Radio_Max):
     Conjunto_Prods = Conjunto_Entrada_Prods.copy()
     Solucion = []
     sol_encontrada = False
@@ -85,7 +85,7 @@ def Algoritmo_Voraz(Conjunto_Entrada_Prods, Conjunto_Entrada_Sups, User_Coords, 
             mejor_supermercado = next(s for s in Conjunto_Entrada_Sups if s['id'] == mejor_supermercado_id)
                 
             #Comprobar si el supermercado seleccionado es factible para la solución
-            if EsFactible(mejor_supermercado, User_Coords):
+            if EsFactible(mejor_supermercado, User_Coords, Radio_Max):
                 sup_encontrado = True
 
                 #print(f"Mejor supermercado ID: {mejor_supermercado_id}", file=sys.stderr)
@@ -133,6 +133,7 @@ if __name__ == "__main__":
     User_Coords = json.loads(sys.argv[2]) 
     Conjunto_Entrada_Prods = json.loads(sys.argv[3])
     Conjunto_Entrada_Sups = json.loads(sys.argv[4])
+    Radio_Max = json.loads(sys.argv[5])
 
     # Convertir los IDs de productos y los IDs de supermercados de string a int
     nuevos_conjunto_entrada_prods = {}
@@ -155,7 +156,7 @@ if __name__ == "__main__":
         }
 
     # Ejecutar el algoritmo voraz
-    Solucion, costo_total = Algoritmo_Voraz(nuevos_conjunto_entrada_prods, Conjunto_Entrada_Sups, User_Coords, User_Pref)
+    Solucion, costo_total = Algoritmo_Voraz(nuevos_conjunto_entrada_prods, Conjunto_Entrada_Sups, User_Coords, User_Pref, Radio_Max)
 
     output = {
         "solucion": Solucion,

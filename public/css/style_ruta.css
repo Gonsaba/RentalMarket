@@ -9,10 +9,10 @@ body {
     font-family: 'Poppins';
     box-sizing: border-box;
     background-color: #FDFEFE;
-    background-image: url("../img/fondo.png");
     background-size: contain;
     background-repeat: no-repeat;
     background-attachment: fixed;
+    background-image: url("../img/bg_panel_light.png");
 }
 
 header {
@@ -20,7 +20,67 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 10px 20px;
-    background-color: #F5F5F5;
+    background-color: #FDFEFE;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+[data-bs-theme="dark"] {
+    body {
+        background-image: url("../img/bg_panel_dark.png");
+        background-color: #161618;
+    }
+    header, footer, .sections {
+        background-color: #232327;
+    }
+    .list-table input, input {
+        background-color: #232327;
+        color: #FFFFFF;
+    }
+    .popup {
+        background-color: #232327;
+    }
+    .boton-modal label{
+        color: #FFFFFF;
+    }
+    .list-header-left span {
+        background-color: #161618;
+        color: #B6B6B6;
+    }
+    input{
+        border: 1px solid #b6b6b670;
+    }
+    .modal-content, .header, #list-container{
+        background-color: #232327;
+    }
+    .list-table th, address, .modal-content label, .modal-content p, #product-table thead, .touch-target{
+        color: #B6B6B6;
+    }
+    .list-header, .location-header, .list-table tbody, .top-bar h2, .title-container, .modal-content h3, .modal-content h2, .modal-content h1, #user-name{
+        color: #F2F2F2;
+    }
+    .location-box[data-bs-theme="dark"], .list-box[data-bs-theme="dark"] {
+        box-shadow: 0px 0px 80px #acc8b81f;
+    }
+    #list-container{
+        border: 1px solid #232327;
+    }
+    thead {
+        color: #B6B6B6;
+    }
+    tbody, #head, h2{
+        color: #F2F2F2;
+    }
+}
+
+.noWrap{
+    white-space: nowrap;
+}
+
+.sections{
+    background-color: #FDFEFE;
+    padding: 24px;
+    border-radius: 16px;
+    margin-bottom: 20px;
 }
 
 #head{
@@ -28,7 +88,7 @@ header {
     align-items: center;
 }
 
-.logo{
+#logo{
     margin-left: 5%;
 }
 
@@ -48,6 +108,7 @@ header {
 
 main {
     padding-inline: 16.6%;
+    padding-top: 30px;
 }
 
 .content-section {
@@ -95,8 +156,7 @@ main {
     border-radius: 24px;
     box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
     margin: 20px 0;
-    padding-left: 5px;
-    padding-bottom: 10px;
+    padding: 15px;
     margin-bottom: 20px;
 }
 
@@ -233,4 +293,14 @@ main {
         min-height: unset;
         margin-bottom: 40px;
     }
+}
+
+input[type=checkbox]{
+    accent-color: #01A447;
+    width: 1.1em;
+    height: 1.1em;
+}
+
+.hidden {
+    display: none;
 }

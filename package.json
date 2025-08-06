@@ -13,16 +13,38 @@
     "@googlemaps/js-api-loader": "^1.16.6",
     "axios": "^1.7.3",
     "bcryptjs": "^2.4.3",
-    "dotenv": "^16.4.5",
+    "bootstrap5-toggle": "^5.1.1",
+    "cookie": "^1.0.2",
+    "crypto": "^1.0.1",
+    "dotenv": "^16.6.1",
     "express": "^4.21.0",
+    "express-session": "^1.18.2",
     "geolib": "^3.3.4",
+    "googleapis": "^153.0.0",
     "jsonwebtoken": "^9.0.2",
-    "mariadb": "^3.3.1"
+    "mariadb": "^3.3.1",
+    "mdb-ui-kit": "^9.0.0",
+    "mongoose-findorcreate": "^4.0.0",
+    "nodemailer": "^7.0.5",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
+    "winston": "^3.17.0"
   },
   "devDependencies": {
     "jest": "^29.7.0",
-    "nodemon": "^3.1.4",
+    "nodemon": "^3.1.9",
     "supertest": "^7.0.0"
   },
-  "description": ""
+  "description": "\"# RentalMarket\" \r \"# RentalMarket\"",
+  "directories": {
+    "test": "test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Gonsaba/RentalMarket.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Gonsaba/RentalMarket/issues"
+  },
+  "homepage": "https://github.com/Gonsaba/RentalMarket#readme"
 }
